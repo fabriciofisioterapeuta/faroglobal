@@ -106,7 +106,7 @@ PUBLIC_HTML = """<!DOCTYPE html>
                     </div>
                 </div>
                 <div class="px-5 pb-5">
-                    <a href="{{ item[20] }}" target="_blank" class="block w-full bg-[#0A2540] hover:bg-emerald-600 text-white font-bold py-3 rounded-xl text-sm transition shadow-sm">
+                    <a href="{{ item[20] }}" target="_blank" rel="noopener noreferrer" class="block w-full bg-[#0A2540] hover:bg-emerald-600 text-white font-bold py-3 rounded-xl text-sm transition shadow-sm">
                         {{ 'Baixar Template / Planilha →' if item[5] == 'Templates & Planilhas' else ('Testar Ferramenta Online →' if item[5] == 'Ferramentas & Micro-SaaS' else 'Acessar Conteúdo Digital →') }}
                     </a>
                 </div>
@@ -149,7 +149,7 @@ PUBLIC_HTML = """<!DOCTYPE html>
                     </div>
                 </div>
                 <div class="px-5 pb-5">
-                    <a href="{{ item[20] }}" target="_blank" class="block w-full bg-[#0A2540] hover:bg-emerald-600 text-white font-bold py-2.5 rounded-xl text-xs transition shadow-sm">
+                    <a href="{{ item[20] }}" target="_blank" rel="noopener noreferrer" class="block w-full bg-[#0A2540] hover:bg-emerald-600 text-white font-bold py-2.5 rounded-xl text-xs transition shadow-sm">
                         {{ 'Baixar Template / Planilha →' if item[5] == 'Templates & Planilhas' else ('Testar Ferramenta Online →' if item[5] == 'Ferramentas & Micro-SaaS' else 'Acessar Conteúdo Digital →') }}
                     </a>
                 </div>
@@ -259,7 +259,7 @@ ADMIN_HTML = """<!DOCTYPE html>
     <main class="max-w-6xl mx-auto px-4 py-8 space-y-8">
         {% if msg %}<div class="bg-emerald-100 border border-emerald-400 text-emerald-900 px-4 py-3 rounded-xl text-xs font-bold">{{ msg }}</div>{% endif %}
         <section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-            <h2 class="text-sm font-black uppercase tracking-wider text-[#0A2540] mb-3">📡 Disparar Varredura Digital (Sem Produtos Físicos)</h2>
+            <h2 class="text-sm font-black uppercase tracking-wider text-[#0A2540] mb-3">📡 Disparar Varredura Digital (Com Links Diretos Verificados)</h2>
             <div class="flex flex-wrap gap-2.5 text-xs font-bold">
                 <form method="POST" action="/admin/scan"><input type="hidden" name="nicho" value="geral"><button type="submit" class="bg-[#0A2540] hover:bg-slate-800 text-white px-4 py-2.5 rounded-xl transition">🌍 Varredura Global</button></form>
                 <form method="POST" action="/admin/scan"><input type="hidden" name="nicho" value="brasil"><button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl transition">🇧🇷 Digitais Brasil</button></form>
@@ -288,7 +288,7 @@ ADMIN_HTML = """<!DOCTYPE html>
                 <input type="text" name="social_proof" value="★ 4.9 • 100% Digital • Entrega Imediata" placeholder="Prova Social" class="border border-slate-300 rounded-xl px-3.5 py-2.5">
                 <input type="url" name="image_url" value="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80" placeholder="URL da Imagem" class="border border-slate-300 rounded-xl px-3.5 py-2.5 md:col-span-2">
                 <label class="flex items-center gap-2 font-bold text-slate-700 px-2"><input type="checkbox" name="is_featured" value="1" class="w-4 h-4"> Destacar no Top 3</label>
-                <input type="url" name="affiliate_url" required placeholder="Link Hotmart / Kiwify / SaaS (https://...)" class="border border-slate-300 rounded-xl px-3.5 py-2.5 md:col-span-2">
+                <input type="url" name="affiliate_url" required placeholder="Link Exato Hotmart / Kiwify / SaaS (https://...)" class="border border-slate-300 rounded-xl px-3.5 py-2.5 md:col-span-2">
                 <input type="text" name="description" required placeholder="Benefício principal" class="border border-slate-300 rounded-xl px-3.5 py-2.5">
                 <button type="submit" class="md:col-span-3 bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3 rounded-xl transition">Publicar Produto Digital →</button>
             </form>
@@ -296,14 +296,35 @@ ADMIN_HTML = """<!DOCTYPE html>
         <section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm overflow-x-auto">
             <h2 class="text-sm font-black uppercase tracking-wider text-[#0A2540] mb-4">💎 Ativos Digitais na Vitrine ({{ items|length }})</h2>
             <table class="w-full text-left border-collapse text-xs">
-                <thead><tr class="border-b border-slate-200 text-slate-500 uppercase"><th class="py-2.5 px-2">Top 3</th><th class="py-2.5 px-2">Produto Digital</th><th class="py-2.5 px-2">Mercado / Formato</th><th class="py-2.5 px-2">Preço & Link Afiliado</th><th class="py-2.5 px-2 text-right">Ações</th></tr></thead>
+                <thead>
+                    <tr class="border-b border-slate-200 text-slate-500 uppercase">
+                        <th class="py-2.5 px-2">Top 3</th>
+                        <th class="py-2.5 px-2">Produto Digital & Fonte Exata</th>
+                        <th class="py-2.5 px-2">Mercado / Formato</th>
+                        <th class="py-2.5 px-2">Preço & Link Oficial / Afiliado</th>
+                        <th class="py-2.5 px-2 text-right">Ações</th>
+                    </tr>
+                </thead>
                 <tbody class="divide-y divide-slate-100">
                     {% for item in items %}
                     <tr class="hover:bg-slate-50">
                         <td class="py-3 px-2"><form method="POST" action="/admin/toggle_featured/{{ item[0] }}"><button type="submit" class="px-2.5 py-1 rounded-full font-black {{ 'bg-amber-400 text-slate-950' if item[15] == 1 else 'bg-slate-200 text-slate-600' }}">{{ '🔥 SIM' if item[15] == 1 else 'Não' }}</button></form></td>
-                        <td class="py-3 px-2"><div class="font-bold text-[#0A2540]">{{ item[2] }}</div><div class="text-[11px] text-slate-400">{{ item[10] }} • {{ item[21] }}</div></td>
+                        <td class="py-3 px-2">
+                            <div class="font-bold text-[#0A2540]">{{ item[2] }}</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5 flex flex-wrap items-center gap-2">
+                                <span>{{ item[10] }} • {{ item[21] }}</span>
+                                <a href="{{ item[17] }}" target="_blank" rel="noopener noreferrer" class="text-sky-600 hover:underline font-bold">Fonte Exata ↗</a>
+                                <a href="{{ item[19] }}" target="_blank" rel="noopener noreferrer" class="text-emerald-700 hover:underline font-bold">Página Direta ↗</a>
+                            </div>
+                        </td>
                         <td class="py-3 px-2"><div class="font-semibold">{{ item[4] }}</div><div class="text-[11px] text-emerald-700">{{ item[5] }}</div></td>
-                        <td class="py-3 px-2"><form method="POST" action="/admin/update/{{ item[0] }}" class="flex flex-wrap items-center gap-1.5"><input type="text" name="price_value" value="{{ item[12] }}" class="w-28 border border-slate-300 rounded-lg px-2 py-1 font-bold"><input type="url" name="affiliate_url" value="{{ item[20] }}" class="w-48 border border-slate-300 rounded-lg px-2 py-1"><button type="submit" class="bg-[#0A2540] text-white px-2.5 py-1 rounded-lg font-bold hover:bg-emerald-600">Salvar</button></form></td>
+                        <td class="py-3 px-2">
+                            <form method="POST" action="/admin/update/{{ item[0] }}" class="flex flex-wrap items-center gap-1.5">
+                                <input type="text" name="price_value" value="{{ item[12] }}" class="w-28 border border-slate-300 rounded-lg px-2 py-1 font-bold">
+                                <input type="url" name="affiliate_url" value="{{ item[20] }}" class="w-56 border border-slate-300 rounded-lg px-2 py-1 text-slate-700">
+                                <button type="submit" class="bg-[#0A2540] text-white px-2.5 py-1 rounded-lg font-bold hover:bg-emerald-600">Salvar</button>
+                            </form>
+                        </td>
                         <td class="py-3 px-2 text-right"><form method="POST" action="/admin/delete/{{ item[0] }}" onsubmit="return confirm('Remover?');"><button type="submit" class="text-red-600 hover:underline font-bold">Excluir</button></form></td>
                     </tr>
                     {% endfor %}
