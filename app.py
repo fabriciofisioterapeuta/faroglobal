@@ -16,7 +16,7 @@ app.secret_key = os.environ.get("FLASK_SECRET_KEY", "faroglobal-secret-key-2026"
 ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "Admin@2026!")
 CRON_SECRET_KEY = os.environ.get("CRON_SECRET_KEY", "radar2026")
 VIP_CHANNEL_URL = os.environ.get("VIP_CHANNEL_URL", "https://t.me/")
-DB_PATH = "faroglobal_v7.db"
+DB_PATH = "faroglobal_digital_v9.db"
 
 # --- PROTEÇÃO ANTI-FORÇA BRUTA ---
 FAILED_LOGINS = {}
@@ -48,7 +48,7 @@ def login_required(f):
         return f(*args, **kwargs)
     return decorated
 
-# --- BANCO DE DADOS COMPLETO (21 PRODUTOS + PREÇO PADRONIZADO + FILTROS DE OFERTA) ---
+# --- BANCO DE DADOS 100% DIGITAL (45 ATIVOS DIGITAIS PRÉ-CARREGADOS) ---
 def init_db():
     conn = sqlite3.connect(DB_PATH)
     c = conn.cursor()
@@ -82,37 +82,72 @@ def init_db():
 
     c.execute("SELECT COUNT(*) FROM opportunities")
     if c.fetchone()[0] == 0:
+        now_str = datetime.now().strftime("%d/%m/%Y %H:%M")
         seed_items = [
-            # TOP 3 DESTAQUES DA SEMANA
-            ("Creatina Monohidratada Pura 300g", "Creatina Monohidratada Pura (Campeã de Buscas)", "Brasil", "Brasil 🇧🇷", "Produtos Validados", "ticket_baixo", "Suplemento nº 1 em pedidos recorrentes e buscas diárias nos marketplaces brasileiros.", "Alta taxa de recompra mensal (ciclo de 30 dias) e forte procura orgânica.", "Praticantes de musculação, corredores e público fitness.", "Google Trends BR + Autocomplete", "A partir de", "R$ 59", "★ 4.9 • +10k vendidos • Recompra mensal", "https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&w=800&q=80", 1, 97, "https://trends.google.com.br/trends/explore?geo=BR&q=Creatina%20Monohidratada", "https://lista.mercadolivre.com.br/creatina-monohidratada-pura", "https://www.amazon.com.br/s?k=creatina+monohidratada+pura", "https://www.amazon.com.br/s?k=creatina+monohidratada+pura", datetime.now().strftime("%d/%m/%Y %H:%M")),
-            ("AI Workflow Automation Course", "Curso Completo de Automação com IA (Sem Código)", "Estados Unidos", "Estados Unidos 🇺🇸", "Cursos & IA", "acesso_imediato", "Treinamento prático americano para automatizar atendimento e vendas usando agentes de IA.", "Explosão de buscas nos EUA por fluxos no n8n e Make com baixa oferta em português.", "Empreendedores digitais, gestores de tráfego e agências.", "Google Trends US", "Modalidade", "ACESSO VITALÍCIO", "★ 4.9 • Validado nos EUA • Sem mensalidade", "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80", 1, 96, "https://trends.google.com/trends/explore?geo=US&q=AI%20Workflow%20Automation", "https://lista.mercadolivre.com.br/curso-automacao-ia", "https://hotmart.com/pt-br/marketplace/produtos?q=automacao+ia", "https://kiwify.com.br", datetime.now().strftime("%d/%m/%Y %H:%M")),
-            ("Mini Projetor Portátil 4K Wi-Fi", "Mini Projetor Smart Portátil Full HD / 4K com Wi-Fi", "Brasil", "Brasil 🇧🇷", "Produtos Validados", "faixa_media", "Fenômeno viral nas redes sociais e campeão de vendas para cinema em casa e apresentações.", "Alta viralização em vídeos curtos com excelente conversão no Brasil.", "Famílias, gamers, estudantes e profissionais externos.", "Radar Ofertas Quentes BR", "Faixa de", "R$ 229", "★ 4.8 • Viral BR • Entrega rápida", "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=80", 1, 94, "https://trends.google.com.br/trends/explore?geo=BR&q=Mini%20Projetor%20Portatil", "https://lista.mercadolivre.com.br/mini-projetor-portatil-wifi", "https://shopee.com.br/search?keyword=mini%20projetor%20portatil", "https://shopee.com.br/search?keyword=mini%20projetor%20portatil", datetime.now().strftime("%d/%m/%Y %H:%M")),
+            # ==========================================
+            # TOP 3 DESTAQUES DA SEMANA (100% DIGITAIS)
+            # ==========================================
+            ("AI Workflow Automation Course", "Curso Completo de Automação com IA (Sem Código)", "Estados Unidos", "Estados Unidos 🇺🇸", "Cursos & IA", "acesso_imediato", "Treinamento prático para automatizar atendimento, prospecção e vendas usando agentes de IA no n8n e Make.", "Explosão de buscas nos EUA por fluxos de automação empresarial com baixa concorrência em português.", "Empreendedores digitais, gestores de tráfego, agências e consultores.", "Google Trends US", "Modalidade", "ACESSO VITALÍCIO", "★ 4.9 • Validado nos EUA • Entrega imediata", "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80", 1, 99, "https://trends.google.com/trends/explore?geo=US&q=AI%20Workflow%20Automation", "https://hotmart.com/pt-br/marketplace/produtos?q=automacao+ia", "https://hotmart.com/pt-br/marketplace/produtos?q=automacao+ia", "https://kiwify.com.br", now_str),
+            ("Notion Second Brain 2026 System", "Sistema Segundo Cérebro no Notion (Gestão Total)", "Europa", "Europa (Reino Unido) 🇬🇧", "Templates & Planilhas", "ticket_baixo", "Template completo de gestão de projetos, finanças, hábitos e metas pessoais pronto para duplicar com 1 clique.", "Margem de 100%, custo zero de entrega e altíssima conversão entre profissionais e estudantes.", "Estudantes universitários, freelancers, criadores e gestores.", "Google Trends UK", "A partir de", "R$ 47", "★ 4.9 • Entrega imediata • Modelo Notion", "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=800&q=80", 1, 98, "https://trends.google.com/trends/explore?geo=GB&q=Notion%20Second%20Brain", "https://hotmart.com/pt-br/marketplace/produtos?q=template+notion", "https://www.notion.so/templates/search?query=second+brain", "https://hotmart.com", now_str),
+            ("AI Video Dubbing & Avatar Studio", "Ferramenta SaaS de Dublagem & Vídeos com Avatares de IA", "Estados Unidos", "Estados Unidos 🇺🇸", "Ferramentas & Micro-SaaS", "recorrencia", "Plataforma web que traduz e dubla vídeos com sincronia labial perfeita em dezenas de idiomas em segundos.", "Forte adoção por criadores de conteúdo, canais dark e infoprodutores que escalam globalmente.", "YouTubers, afiliados, social media e professores online.", "Product Hunt US", "Modalidade", "PLANO GRÁTIS + PRO", "★ 4.9 • Viral EUA • 100% Online", "https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=800&q=80", 1, 97, "https://trends.google.com/trends/explore?geo=US&q=AI%20Video%20Dubbing", "https://www.google.com/search?q=AI+Video+Dubbing+Tool", "https://www.google.com/search?q=AI+Video+Dubbing+Tool", "https://kiwify.com.br", now_str),
 
-            # BRASIL (CATÁLOGO)
-            ("Air Fryer Digital & Acessórios", "Kit Formas de Silicone & Acessórios para Air Fryer", "Brasil", "Brasil 🇧🇷", "Produtos Validados", "ticket_baixo", "Um dos itens mais pesquisados e vendidos na Shopee e Mercado Livre com altíssima conversão.", "Compra por impulso de ticket baixo com altíssimo volume diário.", "Donos de fritadeira elétrica e compradores de utilidades domésticas.", "Google Autocomplete BR", "A partir de", "R$ 29", "★ 4.8 • +50k pedidos • Ticket baixo", "https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=800&q=80", 0, 95, "https://trends.google.com.br/trends/explore?geo=BR&q=Forma%20Silicone%20Air%20Fryer", "https://lista.mercadolivre.com.br/forma-silicone-air-fryer", "https://shopee.com.br/search?keyword=forma%20silicone%20air%20fryer", "https://shopee.com.br/search?keyword=forma%20silicone%20air%20fryer", datetime.now().strftime("%d/%m/%Y %H:%M")),
-            ("Fone Bluetooth TWS ANC", "Fone de Ouvido Sem Fio TWS com Cancelamento de Ruído", "Brasil", "Brasil 🇧🇷", "Produtos Validados", "ticket_baixo", "Líder absoluto em buscas de eletrônicos portáteis no Brasil com excelente custo-benefício.", "Alta procura diária para academia, corridas e reuniões online.", "Praticantes de esportes, estudantes e trabalhadores remotos.", "Google Trends BR + Ofertas", "Faixa de", "R$ 89", "★ 4.8 • Top Áudio BR • Uso diário", "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=800&q=80", 0, 93, "https://trends.google.com.br/trends/explore?geo=BR&q=Fone%20Bluetooth%20TWS", "https://lista.mercadolivre.com.br/fone-bluetooth-tws-anc", "https://www.amazon.com.br/s?k=fone+bluetooth+tws+anc", "https://www.amazon.com.br/s?k=fone+bluetooth+tws+anc", datetime.now().strftime("%d/%m/%Y %H:%M")),
-            ("Sérum Facial Vitamina C & Ácido Hialurônico", "Kit Skincare Sérum Vitamina C + Ácido Hialurônico", "Brasil", "Brasil 🇧🇷", "Produtos Validados", "recorrencia", "Categoria de beleza com maior crescimento de buscas e recompra recorrente no Brasil.", "Forte engajamento orgânico e alta taxa de recompra a cada 45 dias.", "Público interessado em cuidados com a pele e estética facial.", "Google Autocomplete BR", "A partir de", "R$ 44", "★ 4.9 • Top Beleza • Recompra rápida", "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=80", 0, 92, "https://trends.google.com.br/trends/explore?geo=BR&q=Serum%20Vitamina%20C", "https://lista.mercadolivre.com.br/serum-vitamina-c-acido-hialuronico", "https://www.amazon.com.br/s?k=serum+vitamina+c+acido+hialuronico", "https://www.amazon.com.br/s?k=serum+vitamina+c+acido+hialuronico", datetime.now().strftime("%d/%m/%Y %H:%M")),
-            ("Smartwatch Esportivo GPS", "Relógio Inteligente Esportivo com Monitor Cardíaco e GPS", "Brasil", "Brasil 🇧🇷", "Produtos Validados", "faixa_media", "Alta procura entre praticantes de corrida de rua, academia e ciclismo em todo o país.", "Crescimento contínuo das assessorias de corrida e provas de rua no Brasil.", "Corredores de rua, ciclistas e entusiastas de saúde.", "Radar Ofertas Quentes BR", "Faixa de", "R$ 179", "★ 4.8 • Fitness BR • Alta procura", "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=800&q=80", 0, 91, "https://trends.google.com.br/trends/explore?geo=BR&q=Smartwatch%20GPS%20Corrida", "https://lista.mercadolivre.com.br/smartwatch-esportivo-gps", "https://www.amazon.com.br/s?k=smartwatch+esportivo+gps", "https://www.amazon.com.br/s?k=smartwatch+esportivo+gps", datetime.now().strftime("%d/%m/%Y %H:%M")),
-            ("Pistola de Massagem Muscular", "Pistola Massageadora Profunda para Recuperação Muscular", "Brasil", "Brasil 🇧🇷", "Produtos Validados", "faixa_media", "Sucesso entre atletas amadores, corredores e fisioterapeutas para alívio miofascial rápido.", "Excelente margem e alta percepção de valor como presente ou uso próprio.", "Corredores, praticantes de crossfit, academias e clínicas.", "Google Trends BR", "Faixa de", "R$ 119", "★ 4.8 • Recuperação • Bem avaliado", "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80", 0, 90, "https://trends.google.com.br/trends/explore?geo=BR&q=Pistola%20Massageadora%20Muscular", "https://lista.mercadolivre.com.br/pistola-massageadora-muscular", "https://www.amazon.com.br/s?k=pistola+massageadora+muscular", "https://www.amazon.com.br/s?k=pistola+massageadora+muscular", datetime.now().strftime("%d/%m/%Y %H:%M")),
-            ("Garrafa Térmica Inox 1L", "Garrafa Térmica Inteligente em Aço Inox Parede Dupla", "Brasil", "Brasil 🇧🇷", "Produtos Validados", "recorrencia", "Item essencial no dia a dia de trabalho, academia e viagens com alta durabilidade.", "Produto perene com pico de buscas em épocas quentes.", "Estudantes, trabalhadores, atletas e viajantes.", "Google Autocomplete BR", "A partir de", "R$ 49", "★ 4.9 • +30k pedidos • Uso diário", "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=800&q=80", 0, 89, "https://trends.google.com.br/trends/explore?geo=BR&q=Garrafa%20Termica%20Inox", "https://lista.mercadolivre.com.br/garrafa-termica-inox", "https://shopee.com.br/search?keyword=garrafa%20termica%20inox", "https://shopee.com.br/search?keyword=garrafa%20termica%20inox", datetime.now().strftime("%d/%m/%Y %H:%M")),
-            ("Curso Automação WhatsApp & IA BR", "Formação Prática de IA & Automação Comercial no WhatsApp", "Brasil", "Brasil 🇧🇷", "Cursos & IA", "acesso_imediato", "Treinamento mais procurado por empresas e profissionais que querem automatizar atendimento.", "Demanda crescente por redução de custos operacionais com agentes de IA.", "Donos de negócios locais, clínicas, infoprodutores e gestores.", "Google Autocomplete BR", "Modalidade", "ACESSO IMEDIATO", "★ 4.9 • Hotmart/Kiwify • Passo a passo", "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=800&q=80", 0, 96, "https://trends.google.com.br/trends/explore?geo=BR&q=Automacao%20WhatsApp%20IA", "https://lista.mercadolivre.com.br/curso-automacao-whatsapp", "https://hotmart.com/pt-br/marketplace/produtos?q=automacao+whatsapp+ia", "https://kiwify.com.br", datetime.now().strftime("%d/%m/%Y %H:%M")),
-            ("Planilha Controle Financeiro 2026 BR", "Planilha Automática de Finanças Pessoais & Investimentos", "Brasil", "Brasil 🇧🇷", "Templates & Planilhas", "ticket_baixo", "Dashboard pronto em Excel e Google Sheets para organizar orçamento e metas mensais.", "Produto digital de entrega imediata e altíssima conversão no início e fim de mês.", "Assalariados, autônomos, casais e investidores iniciantes.", "Google Autocomplete BR", "A partir de", "R$ 37", "★ 4.9 • Entrega imediata • Excel & Sheets", "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80", 0, 91, "https://trends.google.com.br/trends/explore?geo=BR&q=Planilha%20Controle%20Financeiro", "https://lista.mercadolivre.com.br/planilha-controle-financeiro", "https://hotmart.com/pt-br/marketplace/produtos?q=planilha+controle+financeiro", "https://kiwify.com.br", datetime.now().strftime("%d/%m/%Y %H:%M")),
+            # ==========================================
+            # BRASIL (12 ATIVOS DIGITAIS)
+            # ==========================================
+            ("Curso Automação WhatsApp & IA BR", "Formação Prática de IA & Automação Comercial no WhatsApp", "Brasil", "Brasil 🇧🇷", "Cursos & IA", "acesso_imediato", "Treinamento passo a passo para montar atendentes virtuais no WhatsApp que qualificam leads e fecham vendas 24h.", "Demanda crescente por redução de custos operacionais em clínicas, escritórios e negócios locais.", "Donos de negócios locais, clínicas, infoprodutores e gestores.", "Google Autocomplete BR", "Modalidade", "ACESSO IMEDIATO", "★ 4.9 • Hotmart/Kiwify • Passo a passo", "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=800&q=80", 0, 96, "https://trends.google.com.br/trends/explore?geo=BR&q=Automacao%20WhatsApp%20IA", "https://hotmart.com/pt-br/marketplace/produtos?q=automacao+whatsapp+ia", "https://hotmart.com/pt-br/marketplace/produtos?q=automacao+whatsapp+ia", "https://kiwify.com.br", now_str),
+            ("Planilha Controle Financeiro 2026 BR", "Planilha Automática de Finanças Pessoais & Investimentos", "Brasil", "Brasil 🇧🇷", "Templates & Planilhas", "ticket_baixo", "Dashboard pronto em Excel e Google Sheets com gráficos automáticos para organizar orçamento, dívidas e metas.", "Produto digital de ticket acessível e altíssima conversão no início e fechamento de cada mês.", "Assalariados, autônomos, casais e investidores iniciantes.", "Google Autocomplete BR", "A partir de", "R$ 37", "★ 4.9 • Entrega imediata • Excel & Sheets", "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80", 0, 95, "https://trends.google.com.br/trends/explore?geo=BR&q=Planilha%20Controle%20Financeiro", "https://hotmart.com/pt-br/marketplace/produtos?q=planilha+controle+financeiro", "https://hotmart.com/pt-br/marketplace/produtos?q=planilha+controle+financeiro", "https://kiwify.com.br", now_str),
+            ("Pack 500 Prompts ChatGPT & Claude BR", "Biblioteca de 500 Prompts Profissionais para Negócios & Marketing", "Brasil", "Brasil 🇧🇷", "E-books & Guias Práticos", "ticket_baixo", "Coleção organizada de comandos prontos para copiar e colar na criação de anúncios, roteiros, e-mails e contratos.", "Compra por impulso de altíssima margem e utilidade imediata para quem usa IA no trabalho.", "Social media, copywriters, advogados, médicos e empreendedores.", "Google Trends BR", "A partir de", "R$ 29", "★ 4.8 • Cópia imediata • Uso vitalício", "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=800&q=80", 0, 94, "https://trends.google.com.br/trends/explore?geo=BR&q=Prompts%20ChatGPT", "https://hotmart.com/pt-br/marketplace/produtos?q=prompts+chatgpt", "https://hotmart.com/pt-br/marketplace/produtos?q=prompts+chatgpt", "https://kiwify.com.br", now_str),
+            ("Planilha Precificação & Fluxo MEI", "Sistema em Planilha de Precificação, Custos e Fluxo de Caixa MEI", "Brasil", "Brasil 🇧🇷", "Templates & Planilhas", "ticket_baixo", "Ferramenta pronta para pequenos prestadores de serviço e lojistas calcularem margem real e imposto sem erro.", "Mais de 15 milhões de MEIs ativos no Brasil buscando controle financeiro simples.", "Microempreendedores individuais, autônomos e prestadores de serviço.", "Google Autocomplete BR", "A partir de", "R$ 47", "★ 4.9 • Sem mensalidade • Excel & Sheets", "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80", 0, 93, "https://trends.google.com.br/trends/explore?geo=BR&q=Planilha%20Fluxo%20de%20Caixa%20MEI", "https://hotmart.com/pt-br/marketplace/produtos?q=planilha+mei", "https://hotmart.com/pt-br/marketplace/produtos?q=planilha+mei", "https://kiwify.com.br", now_str),
+            ("Guia Prático Tráfego Pago com IA", "Playbook Completo de Anúncios no Meta Ads & Google Ads com IA", "Brasil", "Brasil 🇧🇷", "E-books & Guias Práticos", "ticket_baixo", "Manual direto ao ponto mostrando como criar criativos, públicos e campanhas lucrativas usando inteligência artificial.", "Alta procura por donos de negócios que querem anunciar sem depender de agências caras.", "Comerciantes, profissionais liberais e iniciantes no marketing digital.", "Google Trends BR", "A partir de", "R$ 57", "★ 4.8 • Leitura rápida • Acesso imediato", "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80", 0, 92, "https://trends.google.com.br/trends/explore?geo=BR&q=Trafego%20Pago%20IA", "https://hotmart.com/pt-br/marketplace/produtos?q=trafego+pago+ia", "https://hotmart.com/pt-br/marketplace/produtos?q=trafego+pago+ia", "https://hotmart.com", now_str),
+            ("Pack Templates Canva Editáveis Pro BR", "Pacote com +300 Artes Editáveis no Canva para Redes Sociais", "Brasil", "Brasil 🇧🇷", "Templates & Planilhas", "ticket_baixo", "Modelos prontos para posts, carrosséis, stories e capas de Reels em diversos nichos profissionais.", "Economiza horas de design e funciona até na versão gratuita do Canva.", "Social media, clínicas, corretores, personal trainers e infoprodutores.", "Google Autocomplete BR", "A partir de", "R$ 37", "★ 4.9 • Canva Grátis • Uso imediato", "https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=800&q=80", 0, 92, "https://trends.google.com.br/trends/explore?geo=BR&q=Pack%20Canva%20Editavel", "https://hotmart.com/pt-br/marketplace/produtos?q=pack+canva", "https://hotmart.com/pt-br/marketplace/produtos?q=pack+canva", "https://kiwify.com.br", now_str),
+            ("Planilha Gestão de Treinos & Corrida BR", "Planilha Inteligente de Periodização de Corrida e Musculação", "Brasil", "Brasil 🇧🇷", "Templates & Planilhas", "ticket_baixo", "Calculadora automática de pace, zonas cardíacas, volume semanal de treino e evolução de cargas.", "Boom das assessorias de corrida de rua e praticantes buscando organização de treinos.", "Corredores amadores, treinadores, estudantes de Ed. Física e atletas.", "Google Autocomplete BR", "A partir de", "R$ 39", "★ 4.9 • Excel & Sheets • Uso imediato", "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80", 0, 91, "https://trends.google.com.br/trends/explore?geo=BR&q=Planilha%20Treino%20Corrida", "https://hotmart.com/pt-br/marketplace/produtos?q=planilha+treino+corrida", "https://hotmart.com/pt-br/marketplace/produtos?q=planilha+treino+corrida", "https://kiwify.com.br", now_str),
+            ("Curso Excel & Power BI do Zero ao Dashboard", "Formação Completa em Excel Avançado, Fórmulas e Dashboards BI", "Brasil", "Brasil 🇧🇷", "Cursos & IA", "acesso_imediato", "Curso prático focado em relatórios corporativos automatizados, tabelas dinâmicas e indicadores visuais.", "Um dos treinamentos mais buscados o ano inteiro para recolocação e promoção profissional.", "Analistas administrativos, estudantes, gestores e empreendedores.", "Google Trends BR", "Modalidade", "ACESSO VITALÍCIO", "★ 4.9 • Certificado • Aulas práticas", "https://images.unsplash.com/photo-1543286386-713bdd548da4?auto=format&fit=crop&w=800&q=80", 0, 91, "https://trends.google.com.br/trends/explore?geo=BR&q=Curso%20Excel%20Power%20BI", "https://hotmart.com/pt-br/marketplace/produtos?q=curso+excel+power+bi", "https://hotmart.com/pt-br/marketplace/produtos?q=curso+excel+power+bi", "https://hotmart.com", now_str),
+            ("CRM Comercial em Notion & Sheets BR", "Funil de Vendas & CRM Pronto para Equipes Comerciais", "Brasil", "Brasil 🇧🇷", "Templates & Planilhas", "ticket_baixo", "Pipeline visual de leads, histórico de follow-up, metas de comissão e taxa de conversão automática.", "Substitui CRMs caros com mensalidade em dólar para pequenas operações.", "Vendedores, corretores de imóveis, agências e consultores.", "Google Autocomplete BR", "A partir de", "R$ 49", "★ 4.8 • Sem mensalidade • Pronta entrega", "https://images.unsplash.com/photo-1507925921958-8a62f3d1a50d?auto=format&fit=crop&w=800&q=80", 0, 90, "https://trends.google.com.br/trends/explore?geo=BR&q=Planilha%20CRM%20Vendas", "https://hotmart.com/pt-br/marketplace/produtos?q=crm+planilha+notion", "https://hotmart.com/pt-br/marketplace/produtos?q=crm+planilha+notion", "https://kiwify.com.br", now_str),
+            ("E-book Receitas Fit & Marmitas Congeladas", "Guia Digital com 120 Receitas Saudáveis & Cardápio Semanal", "Brasil", "Brasil 🇧🇷", "E-books & Guias Práticos", "ticket_baixo", "Manual ilustrado com lista de compras, tabela nutricional e passo a passo para preparar refeições da semana.", "Nicho perene de altíssima conversão por impulso e custo de produção zero.", "Público fitness, trabalhadores sem tempo e famílias.", "Google Trends BR", "A partir de", "R$ 27", "★ 4.8 • PDF Ilustrado • Download imediato", "https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=800&q=80", 0, 90, "https://trends.google.com.br/trends/explore?geo=BR&q=Ebook%20Receitas%20Fit", "https://hotmart.com/pt-br/marketplace/produtos?q=ebook+receitas+fit", "https://hotmart.com/pt-br/marketplace/produtos?q=ebook+receitas+fit", "https://kiwify.com.br", now_str),
+            ("Kit Contratos & Propostas Comerciais BR", "Pacote de Modelos Editáveis de Contratos, Recibos e Propostas", "Brasil", "Brasil 🇧🇷", "E-books & Guias Práticos", "ticket_baixo", "Documentos prontos em Word e Google Docs para prestação de serviços, parcerias, exclusividade e NDA.", "Evita custos jurídicos iniciais para autônomos, clínicas e prestadores de serviço.", "Prestadores de serviço, freelancers, clínicas e pequenos empresários.", "Google Autocomplete BR", "A partir de", "R$ 47", "★ 4.9 • Editável Word/Docs • Acesso imediato", "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=80", 0, 89, "https://trends.google.com.br/trends/explore?geo=BR&q=Modelos%20Contratos%20Editaveis", "https://hotmart.com/pt-br/marketplace/produtos?q=kit+contratos+editaveis", "https://hotmart.com/pt-br/marketplace/produtos?q=kit+contratos+editaveis", "https://kiwify.com.br", now_str),
+            ("Gerador de Landing Pages & Copy com IA", "Ferramenta Web para Criar Páginas de Venda de Alta Conversão", "Brasil", "Brasil 🇧🇷", "Ferramentas & Micro-SaaS", "recorrencia", "Plataforma online que escreve a copy persuasiva e monta o layout responsivo pronto para publicar.", "Permite lançar ofertas digitais em minutos sem precisar contratar designer ou programador.", "Infoprodutores, afiliados, gestores de tráfego e lançadores.", "Radar Digital BR", "Modalidade", "PLANO GRÁTIS + PRO", "★ 4.8 • 100% Online • Sem código", "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80", 0, 91, "https://trends.google.com.br/trends/explore?geo=BR&q=Criar%20Landing%20Page%20IA", "https://www.google.com/search?q=Gerador+Landing+Page+IA", "https://www.google.com/search?q=Gerador+Landing+Page+IA", "https://kiwify.com.br", now_str),
 
-            # ESTADOS UNIDOS
-            ("Prompt Engineering Masterclass", "Formação Engenharia de Prompts para Negócios", "Estados Unidos", "Estados Unidos 🇺🇸", "Cursos & IA", "acesso_imediato", "Biblioteca de comandos prontos para extrair resultados profissionais de ChatGPT e Claude.", "Alta procura por profissionais buscando produtividade imediata.", "Redatores, advogados, médicos, professores e consultores.", "Google Trends US", "A partir de", "R$ 67", "★ 4.8 • Top IA EUA • Acesso imediato", "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=800&q=80", 0, 90, "https://trends.google.com/trends/explore?geo=US&q=Prompt%20Engineering", "https://lista.mercadolivre.com.br/curso-engenharia-de-prompts", "https://hotmart.com/pt-br/marketplace/produtos?q=engenharia+de+prompts", "https://hotmart.com", datetime.now().strftime("%d/%m/%Y %H:%M")),
-            ("AI Video Dubbing & Avatar Studio", "Ferramenta de Dublagem & Vídeos com Avatares de IA", "Estados Unidos", "Estados Unidos 🇺🇸", "Cursos & IA", "acesso_imediato", "Plataforma americana que traduz vídeos com sincronia labial perfeita em segundos.", "Forte adoção por criadores de conteúdo e canais dark nos EUA.", "YouTubers, criadores de conteúdo, afiliados e professores.", "Product Hunt US", "Modalidade", "PLANO GRÁTIS + PRO", "★ 4.9 • Viral EUA • Uso online", "https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=800&q=80", 0, 92, "https://trends.google.com/trends/explore?geo=US&q=AI%20Video%20Dubbing", "https://lista.mercadolivre.com.br/dublagem-ia", "https://www.google.com/search?q=AI+Video+Dubbing+Tool", "https://kiwify.com.br", datetime.now().strftime("%d/%m/%Y %H:%M")),
+            # ==========================================
+            # ESTADOS UNIDOS (10 ATIVOS DIGITAIS)
+            # ==========================================
+            ("Prompt Engineering Masterclass", "Formação Engenharia de Prompts para Produtividade Executiva", "Estados Unidos", "Estados Unidos 🇺🇸", "Cursos & IA", "acesso_imediato", "Metodologia americana estruturada para extrair análises, relatórios e automações complexas de LLMs.", "Alta procura por profissionais buscando ganhar horas de trabalho por semana.", "Consultores, analistas, gestores, advogados e professores.", "Google Trends US", "A partir de", "R$ 67", "★ 4.9 • Top IA EUA • Acesso imediato", "https://images.unsplash.com/photo-1655720828018-edd2daec9349?auto=format&fit=crop&w=800&q=80", 0, 95, "https://trends.google.com/trends/explore?geo=US&q=Prompt%20Engineering", "https://hotmart.com/pt-br/marketplace/produtos?q=engenharia+de+prompts", "https://hotmart.com/pt-br/marketplace/produtos?q=engenharia+de+prompts", "https://hotmart.com", now_str),
+            ("AI Voice Agent & Phone Receptionist SaaS", "Agente de Voz com IA para Atendimento Telefônico e Agendamentos", "Estados Unidos", "Estados Unidos 🇺🇸", "Ferramentas & Micro-SaaS", "recorrencia", "Software na nuvem que atende ligações, responde dúvidas e marca horários na agenda automaticamente.", "Tendência número 1 nos EUA para clínicas, imobiliárias e escritórios de serviços.", "Clínicas médicas/odontológicas, imobiliárias e agências.", "Product Hunt US", "Modalidade", "ASSINATURA SAAS", "★ 4.9 • Tendência US • Receita recorrente", "https://images.unsplash.com/photo-1589254065878-42c9da997008?auto=format&fit=crop&w=800&q=80", 0, 96, "https://trends.google.com/trends/explore?geo=US&q=AI%20Voice%20Agent", "https://www.google.com/search?q=AI+Voice+Agent+SaaS", "https://www.google.com/search?q=AI+Voice+Agent+SaaS", "https://kiwify.com.br", now_str),
+            ("Micro-SaaS Boilerplate & No-Code Kit", "Kit Completo para Criar e Lançar Micro-SaaS Lucrativos", "Estados Unidos", "Estados Unidos 🇺🇸", "Cursos & IA", "acesso_imediato", "Arquitetura pronta e treinamento para colocar aplicativos web pagos no ar em poucos dias.", "Forte movimento de criadores solo monetizando pequenas ferramentas por assinatura.", "Desenvolvedores, criadores digitais e empreendedores de tecnologia.", "Reddit SideProject US", "A partir de", "R$ 97", "★ 4.8 • Viral IndieHackers • Acesso vitalício", "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80", 0, 93, "https://trends.google.com/trends/explore?geo=US&q=Micro%20SaaS%20Template", "https://hotmart.com/pt-br/marketplace/produtos?q=criar+micro+saas", "https://www.google.com/search?q=Micro+SaaS+Boilerplate", "https://hotmart.com", now_str),
+            ("n8n AI Agents Template Vault US", "Cofre com +100 Fluxos Prontos de Agentes de IA no n8n", "Estados Unidos", "Estados Unidos 🇺🇸", "Templates & Planilhas", "ticket_baixo", "Arquivos JSON prontos para importar no n8n: scraping, atendimento WhatsApp, e-mail e postagens automáticas.", "Explosão de demanda global por automações plug-and-play sem precisar programar do zero.", "Gestores de automação, agências de IA e desenvolvedores.", "Reddit n8n US", "A partir de", "R$ 59", "★ 4.9 • Arquivos JSON • Importação rápida", "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80", 0, 96, "https://trends.google.com/trends/explore?geo=US&q=n8n%20ai%20agent%20templates", "https://hotmart.com/pt-br/marketplace/produtos?q=templates+n8n", "https://n8n.io/workflows/", "https://kiwify.com.br", now_str),
+            ("AI Short-Form Video Clipper SaaS", "Ferramenta de IA que Transforma Vídeos Longos em Cortes Virais", "Estados Unidos", "Estados Unidos 🇺🇸", "Ferramentas & Micro-SaaS", "recorrencia", "Identifica automaticamente os melhores momentos de podcasts/aulas, adiciona legendas dinâmicas e exporta em 9:16.", "Ferramenta indispensável para criadores de Reels, TikTok e YouTube Shorts.", "Podcasters, criadores de conteúdo, social media e infoprodutores.", "Product Hunt US", "Modalidade", "PLANO GRÁTIS + PRO", "★ 4.9 • Viral Criadores • 100% Web", "https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=800&q=80", 0, 94, "https://trends.google.com/trends/explore?geo=US&q=AI%20Video%20Clipper", "https://www.google.com/search?q=AI+Video+Clipper+Shorts", "https://www.google.com/search?q=AI+Video+Clipper+Shorts", "https://kiwify.com.br", now_str),
+            ("Notion Content Creator Studio US", "Sistema Completo de Planejamento & Roteiros para YouTube/TikTok", "Estados Unidos", "Estados Unidos 🇺🇸", "Templates & Planilhas", "ticket_baixo", "Workspace no Notion para organizar ideias virais, calendário editorial, patrocínios e métricas de canal.", "Altíssima conversão entre criadores digitais buscando consistência de publicação.", "YouTubers, TikTokers, produtores de conteúdo e social media.", "Google Trends US", "A partir de", "R$ 47", "★ 4.9 • Top Criadores • Duplicação 1 clique", "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=800&q=80", 0, 92, "https://trends.google.com/trends/explore?geo=US&q=Notion%20Content%20Creator%20Template", "https://www.notion.so/templates/search?query=content+creator", "https://www.notion.so/templates/search?query=content+creator", "https://hotmart.com", now_str),
+            ("AI Meeting Note Taker & Summary App", "Assistente de IA que Grava, Transcreve e Resume Reuniões Online", "Estados Unidos", "Estados Unidos 🇺🇸", "Ferramentas & Micro-SaaS", "recorrencia", "Conecta-se ao Zoom, Meet e Teams para gerar atas executivas e listas de tarefas automaticamente.", "Adoção massiva em equipes remotas e consultorias nos Estados Unidos.", "Executivos, gerentes de projeto, consultores e equipes remotas.", "Product Hunt US", "Modalidade", "PLANO GRÁTIS + PRO", "★ 4.9 • Produtividade • Zoom & Meet", "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80", 0, 93, "https://trends.google.com/trends/explore?geo=US&q=AI%20Meeting%20Note%20Taker", "https://www.google.com/search?q=AI+Meeting+Note+Taker", "https://www.google.com/search?q=AI+Meeting+Note+Taker", "https://kiwify.com.br", now_str),
+            ("Faceless YouTube Automation Playbook", "Guia Completo de Canais Dark Automatizados com IA", "Estados Unidos", "Estados Unidos 🇺🇸", "E-books & Guias Práticos", "ticket_baixo", "Passo a passo de escolha de nichos lucrativos em dólar, roteiros com IA, narração neural e monetização.", "Muito procurado por quem deseja monetizar em dólar sem precisar aparecer na câmera.", "Afiliados, criadores digitais e buscadores de renda extra online.", "Google Trends US", "A partir de", "R$ 57", "★ 4.8 • Monetização USD • Passo a passo", "https://images.unsplash.com/photo-1611162616475-46b635cb6868?auto=format&fit=crop&w=800&q=80", 0, 91, "https://trends.google.com/trends/explore?geo=US&q=Faceless%20YouTube%20AI", "https://hotmart.com/pt-br/marketplace/produtos?q=canal+dark+ia", "https://hotmart.com/pt-br/marketplace/produtos?q=canal+dark+ia", "https://hotmart.com", now_str),
+            ("AI Resume & LinkedIn Optimizer Tool", "Ferramenta de IA para Otimização de Currículos & Perfil LinkedIn", "Estados Unidos", "Estados Unidos 🇺🇸", "Ferramentas & Micro-SaaS", "ticket_baixo", "Analisa vagas desejadas e reescreve currículos para passar nos filtros automáticos (ATS) de recrutadores.", "Forte demanda de profissionais buscando vagas remotas internacionais.", "Profissionais em transição de carreira, estudantes e candidatos remotos.", "Reddit ProductivityApps", "Modalidade", "ACESSO ONLINE", "★ 4.8 • Carreira Global • Uso imediato", "https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=800&q=80", 0, 90, "https://trends.google.com/trends/explore?geo=US&q=AI%20Resume%20Builder", "https://www.google.com/search?q=AI+Resume+Optimizer", "https://www.google.com/search?q=AI+Resume+Optimizer", "https://kiwify.com.br", now_str),
+            ("Excel Financial Modeling & Startup Kit", "Kit de Modelagem Financeira, Valuation e Pitch Deck", "Estados Unidos", "Estados Unidos 🇺🇸", "Templates & Planilhas", "ticket_baixo", "Planilhas profissionais de projeção de fluxo de caixa, CAC, LTV e apresentações para investidores.", "Padrão ouro utilizado por fundadores de startups e consultores financeiros.", "Fundadores, consultores financeiros, estudantes de MBA e gestores.", "Google Trends US", "A partir de", "R$ 67", "★ 4.9 • Padrão Wall St • Excel & Slides", "https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=800&q=80", 0, 90, "https://trends.google.com/trends/explore?geo=US&q=Startup%20Financial%20Model%20Excel", "https://hotmart.com/pt-br/marketplace/produtos?q=modelagem+financeira+excel", "https://hotmart.com/pt-br/marketplace/produtos?q=modelagem+financeira+excel", "https://hotmart.com", now_str),
 
-            # EUROPA
-            ("Notion Second Brain 2026 System", "Sistema Segundo Cérebro no Notion (Produtividade)", "Europa", "Europa (Reino Unido) 🇬🇧", "Templates & Planilhas", "ticket_baixo", "Template completo de gestão de projetos, finanças e metas pessoais com alta demanda na Europa.", "Custo zero de estoque e entrega imediata via link duplicável do Notion.", "Estudantes universitários, freelancers e criadores de conteúdo.", "Google Trends UK", "A partir de", "R$ 47", "★ 4.9 • Entrega imediata • Modelo Notion", "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=800&q=80", 0, 91, "https://trends.google.com/trends/explore?geo=GB&q=Notion%20Second%20Brain", "https://lista.mercadolivre.com.br/template-notion", "https://www.notion.so/templates/search?query=second+brain", "https://hotmart.com", datetime.now().strftime("%d/%m/%Y %H:%M")),
-            ("Portable Espresso Maker Travel", "Cafeteira Portátil de Pressão para Viagem e Escritório", "Europa", "Europa (Alemanha) 🇩🇪", "Produtos Validados", "faixa_media", "Gadget compacto que prepara café expresso sem eletricidade, viral em lojas europeias.", "Vídeos de demonstração com alto engajamento na Alemanha e Itália.", "Viajantes frequentes, motoristas, campistas e amantes de café.", "Google Trends DE", "Faixa de", "R$ 189", "★ 4.9 • Sucesso EU • Sem eletricidade", "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80", 0, 93, "https://trends.google.com/trends/explore?geo=DE&q=Portable%20Espresso%20Maker", "https://lista.mercadolivre.com.br/cafeteira-portatil-expresso", "https://pt.aliexpress.com/wholesale?SearchText=portable+espresso+maker", "https://www.amazon.com.br/s?k=cafeteira+portatil+expresso", datetime.now().strftime("%d/%m/%Y %H:%M")),
-            ("Smart Posture Corrector Sensor", "Corretor Postural Inteligente com Sensor de Vibração", "Europa", "Europa (Reino Unido) 🇬🇧", "Produtos Validados", "recorrencia", "Dispositivo discreto que vibra suavemente ao detectar má postura no computador.", "Grande procura entre trabalhadores em regime home office na Europa.", "Programadores, analistas, estudantes e trabalhadores de escritório.", "Google Trends UK", "Faixa de", "R$ 79", "★ 4.7 • Home Office • Uso diário", "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=80", 0, 88, "https://trends.google.com/trends/explore?geo=GB&q=Smart%20Posture%20Corrector", "https://lista.mercadolivre.com.br/corretor-postural-sensor", "https://pt.aliexpress.com/wholesale?SearchText=smart+posture+corrector", "https://www.amazon.com.br/s?k=corretor+postural+sensor", datetime.now().strftime("%d/%m/%Y %H:%M")),
-            ("Minimalist Desk Mat & Organizer", "Tapete de Mesa Ergonômico em Feltro & Organizador Setup", "Europa", "Europa (Alemanha) 🇩🇪", "Produtos Validados", "ticket_baixo", "Acessório minimalista campeão de buscas para organização de mesas de trabalho e estudo.", "Alta viralização em vídeos de setup minimalista e produtividade.", "Designers, editores, estudantes e profissionais de TI.", "Google Trends DE", "Faixa de", "R$ 69", "★ 4.8 • Setup Pro • Ticket baixo", "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=800&q=80", 0, 89, "https://trends.google.com/trends/explore?geo=DE&q=Felt%20Desk%20Mat", "https://lista.mercadolivre.com.br/desk-mat-feltro", "https://pt.aliexpress.com/wholesale?SearchText=felt+desk+mat", "https://www.amazon.com.br/s?k=desk+mat+feltro", datetime.now().strftime("%d/%m/%Y %H:%M")),
+            # ==========================================
+            # EUROPA (10 ATIVOS DIGITAIS)
+            # ==========================================
+            ("Notion Freelancer & Agency OS", "Painel Operacional Completo para Freelancers e Agências no Notion", "Europa", "Europa (Reino Unido) 🇬🇧", "Templates & Planilhas", "ticket_baixo", "Workspace pronto para gerenciar clientes, propostas, prazos, entregas e faturamento em um único link.", "Altíssima adoção entre trabalhadores remotos e consultores independentes na Europa.", "Designers, editores de vídeo, gestores de tráfego e programadores.", "Google Trends UK", "A partir de", "R$ 59", "★ 4.9 • Top UK • Duplicação em 1 clique", "https://images.unsplash.com/photo-1507925921958-8a62f3d1a50d?auto=format&fit=crop&w=800&q=80", 0, 94, "https://trends.google.com/trends/explore?geo=GB&q=Notion%20Freelancer%20Template", "https://hotmart.com/pt-br/marketplace/produtos?q=notion+freelancer", "https://www.notion.so/templates/search?query=freelancer", "https://hotmart.com", now_str),
+            ("AI SEO & Blog Content Generator", "Ferramenta Web de Criação de Artigos Otimizados para Google", "Europa", "Europa (Alemanha) 🇩🇪", "Ferramentas & Micro-SaaS", "recorrencia", "Plataforma que pesquisa palavras-chave e estrutura artigos completos prontos para ranquear no Google.", "Muito procurada por afiliados e portais de conteúdo buscando tráfego orgânico gratuito.", "Blogueiros, afiliados, redatores e donos de e-commerce.", "Google Trends DE", "Modalidade", "PLANO GRÁTIS + PRO", "★ 4.8 • Top EU • 100% Web", "https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&fit=crop&w=800&q=80", 0, 93, "https://trends.google.com/trends/explore?geo=DE&q=AI%20SEO%20Writer", "https://www.google.com/search?q=AI+SEO+Content+Generator", "https://www.google.com/search?q=AI+SEO+Content+Generator", "https://kiwify.com.br", now_str),
+            ("Habit & Fitness Tracker Notion + Sheets", "Sistema Digital de Treinos, Dieta e Hábitos Diários", "Europa", "Europa (França) 🇫🇷", "Templates & Planilhas", "ticket_baixo", "Painel visual interativo para acompanhar evolução física, calorias, treinos e consistência semanal.", "Produto perene de altíssima aceitação no nicho de saúde, corrida e bem-estar.", "Praticantes de musculação, corredores e público fitness.", "Google Trends FR", "A partir de", "R$ 39", "★ 4.9 • Uso diário • Celular e PC", "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80", 0, 92, "https://trends.google.com/trends/explore?geo=FR&q=Notion%20Habit%20Tracker", "https://hotmart.com/pt-br/marketplace/produtos?q=template+habitos+treino", "https://www.notion.so/templates/search?query=habit+tracker", "https://kiwify.com.br", now_str),
+            ("Notion Student & Exam Planner UK", "Sistema de Estudos, Revisão Espaçada e Controle de Provas", "Europa", "Europa (Reino Unido) 🇬🇧", "Templates & Planilhas", "ticket_baixo", "Organizador acadêmico com cronograma de revisões, flashcards integrados e controle de notas.", "Campeão de vendas no Reino Unido entre universitários e estudantes de concursos/residências.", "Universitários, concurseiros, vestibulandos e pós-graduandos.", "Google Trends UK", "A partir de", "R$ 37", "★ 4.9 • Top Estudantes • Notion Grátis", "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80", 0, 92, "https://trends.google.com/trends/explore?geo=GB&q=Notion%20Student%20Planner", "https://www.notion.so/templates/search?query=student+planner", "https://www.notion.so/templates/search?query=student+planner", "https://hotmart.com", now_str),
+            ("AI Language Tutor & Conversation App", "Aplicativo de Conversação em Idiomas com Tutor de IA 24h", "Europa", "Europa (Espanha) 🇪🇸", "Ferramentas & Micro-SaaS", "recorrencia", "Prática realista de inglês, espanhol, alemão e francês por voz com correção gramatical instantânea.", "Substitui aulas particulares caras com disponibilidade 24 horas no celular.", "Estudantes de idiomas, viajantes e profissionais internacionais.", "Google Trends ES", "Modalidade", "PLANO GRÁTIS + PRO", "★ 4.9 • Top Idiomas EU • Voz em tempo real", "https://images.unsplash.com/photo-1543109740-4bdb38fda756?auto=format&fit=crop&w=800&q=80", 0, 93, "https://trends.google.com/trends/explore?geo=ES&q=AI%20Language%20Tutor", "https://www.google.com/search?q=AI+Language+Tutor+App", "https://www.google.com/search?q=AI+Language+Tutor+App", "https://kiwify.com.br", now_str),
+            ("AI Presentation & Pitch Deck Builder", "Gerador de Slides e Apresentações Profissionais em Segundos", "Europa", "Europa (Alemanha) 🇩🇪", "Ferramentas & Micro-SaaS", "recorrencia", "Transforma tópicos ou documentos de texto em apresentações visuais prontas para exportar em PPTX ou PDF.", "Forte procura entre professores, palestrantes, consultores e executivos.", "Palestrantes, professores, consultores e estudantes.", "Google Trends DE", "Modalidade", "PLANO GRÁTIS + PRO", "★ 4.9 • Slides Rápidos • Exporta PPTX", "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=800&q=80", 0, 94, "https://trends.google.com/trends/explore?geo=DE&q=AI%20Presentation%20Maker", "https://www.google.com/search?q=AI+Presentation+Generator", "https://www.google.com/search?q=AI+Presentation+Generator", "https://kiwify.com.br", now_str),
+            ("Travel Itinerary & Budget Planner Notion", "Planejador Completo de Viagens Internacionais, Roteiros e Câmbio", "Europa", "Europa (Itália) 🇮🇹", "Templates & Planilhas", "ticket_baixo", "Checklist de documentos, reservas, roteiro dia a dia e controle de gastos em múltiplas moedas.", "Alta procura antes de férias escolares, feriados prolongados e viagens internacionais.", "Viajantes, casais, famílias e nômades digitais.", "Google Trends IT", "A partir de", "R$ 39", "★ 4.8 • Multi-moeda • Acesso no celular", "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=800&q=80", 0, 90, "https://trends.google.com/trends/explore?geo=IT&q=Notion%20Travel%20Planner", "https://www.notion.so/templates/search?query=travel+planner", "https://www.notion.so/templates/search?query=travel+planner", "https://hotmart.com", now_str),
+            ("Digital Product Launch Blueprint EU", "Guia Passo a Passo para Criar e Vender Templates Digitais na Europa", "Europa", "Europa (Reino Unido) 🇬🇧", "E-books & Guias Práticos", "ticket_baixo", "Manual prático ensinando validação de nicho, criação de ativos digitais e vendas automáticas no Gumroad/Etsy.", "Alta demanda entre criadores europeus buscando renda passiva com produtos digitais.", "Designers, criadores digitais e empreendedores solo.", "Google Trends UK", "A partir de", "R$ 49", "★ 4.8 • Renda Passiva • Passo a passo", "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80", 0, 90, "https://trends.google.com/trends/explore?geo=GB&q=How%20to%20sell%20Notion%20templates", "https://hotmart.com/pt-br/marketplace/produtos?q=vender+templates+digitais", "https://hotmart.com/pt-br/marketplace/produtos?q=vender+templates+digitais", "https://hotmart.com", now_str),
+            ("AI Background Remover & Product Studio", "Estúdio Fotográfico com IA para Fotos Profissionais de Produtos", "Europa", "Europa (França) 🇫🇷", "Ferramentas & Micro-SaaS", "recorrencia", "Remove fundos e gera cenários de estúdio realistas em segundos para anúncios e catálogos online.", "Economiza ensaios fotográficos caros para lojistas e anunciantes.", "Lojistas virtuais, social media e gestores de tráfego.", "Google Trends FR", "Modalidade", "PLANO GRÁTIS + PRO", "★ 4.9 • Studio IA • 100% Online", "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80", 0, 91, "https://trends.google.com/trends/explore?geo=FR&q=AI%20Product%20Photography", "https://www.google.com/search?q=AI+Product+Photo+Studio", "https://www.google.com/search?q=AI+Product+Photo+Studio", "https://kiwify.com.br", now_str),
+            ("Personal Knowledge & Zettelkasten System", "Sistema de Notas Inteligentes & Segundo Cérebro para Pesquisadores", "Europa", "Europa (Alemanha) 🇩🇪", "Templates & Planilhas", "ticket_baixo", "Estrutura interligada para resumir livros, artigos científicos e ideias sem perder nenhuma referência.", "Muito popular entre acadêmicos, escritores e profissionais de saúde na Alemanha.", "Pesquisadores, professores, escritores e estudantes.", "Google Trends DE", "A partir de", "R$ 44", "★ 4.8 • Método Zettelkasten • Notion/Obsidian", "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=800&q=80", 0, 89, "https://trends.google.com/trends/explore?geo=DE&q=Zettelkasten%20Notion%20Template", "https://www.notion.so/templates/search?query=zettelkasten", "https://www.notion.so/templates/search?query=zettelkasten", "https://hotmart.com", now_str),
 
-            # AMÉRICA DO SUL
-            ("Sistema Gestión Clínicas & Turnos AR", "Sistema Inteligente de Agendamento & Gestão de Clínicas", "América do Sul", "Argentina 🇦🇷", "Templates & Planilhas", "acesso_imediato", "Plataforma/planilha argentina de controle de pacientes, agendas e faturamento recorrente.", "Forte adoção por clínicas pequenas e consultórios buscando reduzir faltas.", "Fisioterapeutas, dentistas, psicólogos e clínicas de estética.", "Google Trends AR", "A partir de", "R$ 67", "★ 4.9 • LATAM • Acesso imediato", "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80", 0, 92, "https://trends.google.com/trends/explore?geo=AR&q=gestion%20turnos%20clinicas", "https://lista.mercadolivre.com.br/planilha-gestao-clinica", "https://hotmart.com/pt-br/marketplace/produtos?q=gestao+clinica", "https://kiwify.com.br", datetime.now().strftime("%d/%m/%Y %H:%M")),
-            ("Kit Mate Térmico Acero Inox UY", "Garrafa Térmica Inox de Precisão & Kit Chimarrão/Mate", "América do Sul", "Uruguai 🇺🇾", "Produtos Validados", "faixa_media", "Modelo térmico de alta retenção de temperatura campeão de vendas no Uruguai e Sul do Brasil.", "Alta demanda regional e ticket médio elevado com ótima comissão.", "Consumidores de chimarrão, tereré e bebidas térmicas.", "Tendência Sul-Americana", "Faixa de", "R$ 149", "★ 4.9 • Top UY • Alta durabilidade", "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=800&q=80", 0, 90, "https://www.google.com/search?q=termo+mate+acero+inoxidable+uruguay", "https://lista.mercadolivre.com.br/garrafa-termica-inox-mate", "https://www.amazon.com.br/s?k=garrafa+termica+inox+mate", "https://www.amazon.com.br/s?k=garrafa+termica+inox+mate", datetime.now().strftime("%d/%m/%Y %H:%M")),
-            ("Curso E-commerce & Dropshipping LATAM CO", "Método de Vendas Sem Estoque para América Latina", "América do Sul", "Colômbia 🇨🇴", "Cursos & IA", "acesso_imediato", "Treinamento colombiano focado em operação enxuta e fornecedores locais rápidos.", "Forte interesse de iniciantes buscando renda extra online sem estoque.", "Empreendedores iniciantes e lojistas virtuais.", "Google Trends CO", "Modalidade", "ACESSO COMPLETO", "★ 4.8 • Top CO • Sem estoque", "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80", 0, 88, "https://trends.google.com/trends/explore?geo=CO&q=curso%20ecommerce", "https://lista.mercadolivre.com.br/curso-ecommerce", "https://hotmart.com/pt-br/marketplace/produtos?q=ecommerce+sem+estoque", "https://hotmart.com", datetime.now().strftime("%d/%m/%Y %H:%M")),
-            ("Plantilla Finanzas & Inversiones CL", "Planilha Automatizada de Fluxo de Caixa e Metas", "América do Sul", "Chile 🇨🇱", "Templates & Planilhas", "ticket_baixo", "Modelo financeiro limpo criado no Chile com gráficos automáticos de receitas e despesas.", "Alta procura por organização financeira pessoal e de pequenos negócios.", "Autônomos, pequenos comerciantes e famílias.", "Google Trends CL", "A partir de", "R$ 39", "★ 4.8 • Top CL • Entrega imediata", "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80", 0, 90, "https://trends.google.com/trends/explore?geo=CL&q=plantilla%20finanzas", "https://lista.mercadolivre.com.br/planilha-fluxo-de-caixa", "https://hotmart.com/pt-br/marketplace/produtos?q=planilha+fluxo+de+caixa", "https://kiwify.com.br", datetime.now().strftime("%d/%m/%Y %H:%M"))
+            # ==========================================
+            # AMÉRICA DO SUL (10 ATIVOS DIGITAIS)
+            # ==========================================
+            ("Sistema Gestión Clínicas & Turnos AR", "Sistema Inteligente de Agendamento & Gestão de Clínicas", "América do Sul", "Argentina 🇦🇷", "Templates & Planilhas", "acesso_imediato", "Planilha/sistema automatizado de controle de pacientes, prontuário, agendas e faturamento recorrente.", "Forte adoção por clínicas e consultórios buscando reduzir faltas e organizar o caixa.", "Fisioterapeutas, dentistas, psicólogos e clínicas de estética.", "Google Trends AR", "A partir de", "R$ 67", "★ 4.9 • Top LATAM • Acesso imediato", "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80", 0, 95, "https://trends.google.com/trends/explore?geo=AR&q=gestion%20turnos%20clinicas", "https://hotmart.com/pt-br/marketplace/produtos?q=planilha+gestao+clinica", "https://hotmart.com/pt-br/marketplace/produtos?q=planilha+gestao+clinica", "https://kiwify.com.br", now_str),
+            ("Curso E-commerce & Produtos Digitais LATAM CO", "Método de Vendas de Infoprodutos e Afiliação para América Latina", "América do Sul", "Colômbia 🇨🇴", "Cursos & IA", "acesso_imediato", "Treinamento focado em operação 100% digital, tráfego direto e monetização em dólar e real.", "Forte interesse de iniciantes buscando renda extra online sem estoque físico.", "Empreendedores iniciantes e afiliados digitais.", "Google Trends CO", "Modalidade", "ACESSO COMPLETO", "★ 4.8 • Top CO • 100% Digital", "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80", 0, 91, "https://trends.google.com/trends/explore?geo=CO&q=curso%20productos%20digitales", "https://hotmart.com/pt-br/marketplace/produtos?q=produtos+digitais", "https://hotmart.com/pt-br/marketplace/produtos?q=produtos+digitais", "https://hotmart.com", now_str),
+            ("Plantilla Finanzas & Inversiones CL", "Planilha Automatizada de Fluxo de Caixa, Dívidas e Metas", "América do Sul", "Chile 🇨🇱", "Templates & Planilhas", "ticket_baixo", "Modelo financeiro limpo com gráficos automáticos de receitas, despesas fixas e reserva de emergência.", "Alta procura por organização financeira pessoal e de pequenos prestadores de serviço.", "Autônomos, assalariados e famílias.", "Google Trends CL", "A partir de", "R$ 39", "★ 4.8 • Top CL • Entrega imediata", "https://images.unsplash.com/photo-1543286386-713bdd548da4?auto=format&fit=crop&w=800&q=80", 0, 92, "https://trends.google.com/trends/explore?geo=CL&q=plantilla%20finanzas", "https://hotmart.com/pt-br/marketplace/produtos?q=planilha+fluxo+de+caixa", "https://hotmart.com/pt-br/marketplace/produtos?q=planilha+fluxo+de+caixa", "https://kiwify.com.br", now_str),
+            ("Guia Negócios Digitais & IA para Profissionais UY", "Manual Prático de Posicionamento Digital & Vendas com IA", "América do Sul", "Uruguai 🇺🇾", "E-books & Guias Práticos", "ticket_baixo", "Roteiro prático para profissionais liberais transformarem conhecimento técnico em produtos digitais escaláveis.", "Crescente demanda por monetização de conhecimento especializado na América do Sul.", "Consultores, profissionais da saúde, educadores e especialistas.", "Google Trends UY", "A partir de", "R$ 49", "★ 4.9 • Top UY • Passo a passo", "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80", 0, 91, "https://trends.google.com/trends/explore?geo=UY&q=negocios%20digitales%20ia", "https://hotmart.com/pt-br/marketplace/produtos?q=negocios+digitais+ia", "https://hotmart.com/pt-br/marketplace/produtos?q=negocios+digitais+ia", "https://kiwify.com.br", now_str),
+            ("Plantilla Control de Inventario & Ventas AR", "Dashboard Comercial de Vendas, Margem e Giro de Produtos", "América do Sul", "Argentina 🇦🇷", "Templates & Planilhas", "ticket_baixo", "Planilha automatizada com alertas de reposição, curva ABC e apuração de lucro líquido mensal.", "Muito buscada por pequenos comerciantes na América Latina migrando do caderno para o digital.", "Comerciantes, lojistas e gestores administrativos.", "Google Trends AR", "A partir de", "R$ 45", "★ 4.8 • Excel & Sheets • Entrega imediata", "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80", 0, 90, "https://trends.google.com/trends/explore?geo=AR&q=plantilla%20control%20ventas%20excel", "https://hotmart.com/pt-br/marketplace/produtos?q=planilha+controle+vendas", "https://hotmart.com/pt-br/marketplace/produtos?q=planilha+controle+vendas", "https://kiwify.com.br", now_str),
+            ("Curso Marketing Digital & WhatsApp Ventas CO", "Formação de Fechamento de Vendas pelo WhatsApp & Instagram", "América do Sul", "Colômbia 🇨🇴", "Cursos & IA", "acesso_imediato", "Scripts prontos de atendimento, funis de mensagens e técnicas de conversão rápida pelo celular.", "O WhatsApp é o principal canal de fechamento comercial em toda a América do Sul.", "Vendedores, consultores, clínicas e negócios locais.", "Google Trends CO", "A partir de", "R$ 59", "★ 4.9 • Scripts Prontos • Acesso imediato", "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=800&q=80", 0, 91, "https://trends.google.com/trends/explore?geo=CO&q=curso%20ventas%20whatsapp", "https://hotmart.com/pt-br/marketplace/produtos?q=vendas+whatsapp", "https://hotmart.com/pt-br/marketplace/produtos?q=vendas+whatsapp", "https://hotmart.com", now_str),
+            ("Plantilla Presupuesto Obra & Arquitectura CL", "Planilha de Orçamento de Obras, Materiais e Cronograma Físico", "América do Sul", "Chile 🇨🇱", "Templates & Planilhas", "ticket_baixo", "Calcula automaticamente custos por etapa de reforma/construção, mão de obra e cronograma Gantt.", "Alta procura entre engenheiros, arquitetos e proprietários em reforma.", "Engenheiros civis, arquitetos, mestres de obra e proprietários.", "Google Trends CL", "A partir de", "R$ 57", "★ 4.9 • Gráfico Gantt • Excel & Sheets", "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80", 0, 90, "https://trends.google.com/trends/explore?geo=CL&q=plantilla%20presupuesto%20obra", "https://hotmart.com/pt-br/marketplace/produtos?q=planilha+orcamento+obra", "https://hotmart.com/pt-br/marketplace/produtos?q=planilha+orcamento+obra", "https://kiwify.com.br", now_str),
+            ("Pack Prompts IA para Educación y Docentes PE", "Biblioteca de Prompts de IA para Professores & Criação de Aulas", "América do Sul", "Peru 🇵🇪", "E-books & Guias Práticos", "ticket_baixo", "Comandos prontos para elaborar planos de aula, provas, rubricas de avaliação e materiais didáticos.", "Forte adoção por professores escolares e universitários na América Latina.", "Professores, coordenadores pedagógicos e tutores.", "Google Trends PE", "A partir de", "R$ 35", "★ 4.9 • Educação & IA • Cópia imediata", "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80", 0, 90, "https://trends.google.com/trends/explore?geo=PE&q=prompts%20ia%20profesores", "https://hotmart.com/pt-br/marketplace/produtos?q=prompts+professores", "https://hotmart.com/pt-br/marketplace/produtos?q=prompts+professores", "https://kiwify.com.br", now_str),
+            ("Sistema Gestión Gimnasios & Entrenadores AR", "Planilha & Painel de Controle de Alunos, Mensalidades e Treinos", "América do Sul", "Argentina 🇦🇷", "Templates & Planilhas", "ticket_baixo", "Controle de vencimentos de planos, avaliação física e fichas de treino personalizadas em um só arquivo.", "Ideal para estúdios, boxes e personal trainers que querem eliminar inadimplência.", "Personal trainers, donos de estúdios e fisioterapeutas esportivos.", "Google Trends AR", "A partir de", "R$ 49", "★ 4.9 • Fitness & Gestão • Sem mensalidade", "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=80", 0, 92, "https://trends.google.com/trends/explore?geo=AR&q=plantilla%20gestion%20gimnasio", "https://hotmart.com/pt-br/marketplace/produtos?q=planilha+personal+trainer", "https://hotmart.com/pt-br/marketplace/produtos?q=planilha+personal+trainer", "https://kiwify.com.br", now_str),
+            ("Guía Automatización con IA para PyMEs UY", "Manual de Implementação de IA em Pequenas e Médias Empresas", "América do Sul", "Uruguai 🇺🇾", "E-books & Guias Práticos", "ticket_baixo", "Roteiro prático mostrando ferramentas acessíveis de IA para atendimento, financeiro e marketing de PMEs.", "Alta busca por empresários sul-americanos querendo modernizar processos sem gastar muito.", "Donos de pequenas empresas, gerentes e consultores.", "Google Trends UY", "A partir de", "R$ 47", "★ 4.8 • Guia Executivo • Acesso imediato", "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80", 0, 89, "https://trends.google.com/trends/explore?geo=UY&q=automatizacion%20ia%20pymes", "https://hotmart.com/pt-br/marketplace/produtos?q=ia+para+empresas", "https://hotmart.com/pt-br/marketplace/produtos?q=ia+para+empresas", "https://hotmart.com", now_str)
         ]
         c.executemany('''
             INSERT OR IGNORE INTO opportunities (
@@ -126,42 +161,65 @@ def init_db():
 
 init_db()
 
-# --- MOTOR DE VARREDURA INTERNACIONAL 24H (4 FONTES NATIVAS) + BRASIL ---
-COMMERCIAL_KEYWORDS = [
-    "ai", "ia", "curso", "course", "template", "plantilla", "planilha", "notion", "app",
-    "software", "tool", "ferramenta", "herramienta", "kit", "pro", "smart", "mini", "portable",
-    "portatil", "guia", "guide", "ebook", "system", "sistema", "tracker", "automation",
-    "automacao", "marketing", "fitness", "saude", "creatina", "gadget", "workflow", "agent"
+# --- MOTOR DE VARREDURA 100% PRODUTOS DIGITAIS (ALCANCE AMPLIADO) ---
+DIGITAL_KEYWORDS = [
+    "ai", "ia", "gpt", "claude", "llm", "agent", "agente", "curso", "course", "class",
+    "training", "formacao", "mentoria", "template", "plantilla", "planilha", "notion",
+    "sheet", "sheets", "excel", "dashboard", "tracker", "app", "saas", "micro-saas",
+    "software", "tool", "ferramenta", "herramienta", "plugin", "extension", "extensao",
+    "guia", "guide", "ebook", "e-book", "playbook", "manual", "prompt", "prompts",
+    "system", "sistema", "automation", "automacao", "workflow", "n8n", "make", "zapier",
+    "canva", "obsidian", "power bi", "crm", "generator", "gerador"
+]
+
+PHYSICAL_BLOCKLIST = [
+    "garrafa", "bottle", "creatina", "whey", "suplemento", "projetor", "projector",
+    "fone", "headphone", "earbud", "air fryer", "fritadeira", "cafeteira", "espresso",
+    "smartwatch", "relogio", "watch", "pistola", "massage", "massagem", "tapete", "mat",
+    "roupa", "tenis", "sapato", "mochila", "bolsa", "copo", "caneca", "mate", "chimarrao",
+    "cadeira", "mesa", "lampada", "led", "camera", "celular", "iphone", "samsung",
+    "frete", "shipping", "entrega fisica", "aliexpress", "shopee"
 ]
 
 DEFAULT_IMAGES = {
     "Cursos & IA": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80",
     "Templates & Planilhas": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
-    "Produtos Validados": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80"
+    "Ferramentas & Micro-SaaS": "https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=800&q=80",
+    "E-books & Guias Práticos": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80"
 }
 
-def is_commercial_opportunity(term, nicho="geral"):
+def is_digital_opportunity(term, nicho="geral"):
     t = term.lower()
+    if any(bad in t for bad in PHYSICAL_BLOCKLIST):
+        return False
+
     if nicho == "ia":
-        return any(w in t for w in ["ai", "ia", "gpt", "agent", "curso", "course", "automation", "automacao", "software", "tool"])
+        return any(w in t for w in ["ai", "ia", "gpt", "claude", "agent", "prompt", "automation", "automacao", "n8n", "curso", "course"])
     if nicho == "planilhas":
-        return any(w in t for w in ["template", "plantilla", "planilha", "notion", "sheet", "excel", "tracker", "sistema", "system"])
-    return any(w in t for w in COMMERCIAL_KEYWORDS)
+        return any(w in t for w in ["template", "plantilla", "planilha", "notion", "sheet", "sheets", "excel", "tracker", "dashboard", "sistema", "canva", "power bi"])
+    if nicho == "saas":
+        return any(w in t for w in ["app", "saas", "software", "tool", "ferramenta", "herramienta", "plugin", "extension", "ai", "ia", "generator", "gerador"])
+    if nicho == "ebooks":
+        return any(w in t for w in ["ebook", "e-book", "guia", "guide", "playbook", "manual", "prompt", "prompts"])
 
-def classify_format(term):
+    return any(w in t for w in DIGITAL_KEYWORDS)
+
+def classify_digital_format(term):
     t = term.lower()
-    if any(k in t for k in ["course", "curso", "class", "training", "ai", "ia", "gpt", "academy", "guide", "ebook", "agent", "software"]):
-        return "Cursos & IA"
-    if any(k in t for k in ["template", "plantilla", "planilha", "notion", "sheet", "excel", "plan", "dashboard", "tracker"]):
+    if any(k in t for k in ["template", "plantilla", "planilha", "notion", "sheet", "sheets", "excel", "dashboard", "tracker", "canva", "crm"]):
         return "Templates & Planilhas"
-    return "Produtos Validados"
+    if any(k in t for k in ["saas", "app", "software", "tool", "ferramenta", "herramienta", "plugin", "extension", "extensao", "generator", "gerador"]):
+        return "Ferramentas & Micro-SaaS"
+    if any(k in t for k in ["ebook", "e-book", "guia", "guide", "playbook", "manual", "prompt", "prompts"]):
+        return "E-books & Guias Práticos"
+    return "Cursos & IA"
 
-def build_supplier_url(fmt, term_origin, term_br):
-    if fmt == "Cursos & IA":
-        return f"https://hotmart.com/pt-br/marketplace/produtos?q={requests.utils.quote(term_br)}"
+def build_digital_marketplace_url(fmt, term_origin, term_br):
     if fmt == "Templates & Planilhas":
         return f"https://www.notion.so/templates/search?query={requests.utils.quote(term_origin)}"
-    return f"https://pt.aliexpress.com/wholesale?SearchText={requests.utils.quote(term_origin)}"
+    if fmt == "Ferramentas & Micro-SaaS":
+        return f"https://www.producthunt.com/search?q={requests.utils.quote(term_origin)}"
+    return f"https://hotmart.com/pt-br/marketplace/produtos?q={requests.utils.quote(term_br)}"
 
 def fetch_google_trends_rss(geo_code):
     terms = []
@@ -186,7 +244,7 @@ def fetch_native_autocomplete(gl, hl, prefixes):
             if resp.status_code == 200:
                 data = resp.json()
                 if len(data) > 1:
-                    for s in data[1][:3]:
+                    for s in data[1][:8]:
                         suggestions.append(s.strip())
         except Exception:
             continue
@@ -199,7 +257,7 @@ def fetch_product_hunt_us():
         resp = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=10)
         if resp.status_code == 200:
             root = ET.fromstring(resp.content)
-            for entry in root.findall(".//{http://www.w3.org/2005/Atom}entry")[:8]:
+            for entry in root.findall(".//{http://www.w3.org/2005/Atom}entry")[:18]:
                 title_el = entry.find("{http://www.w3.org/2005/Atom}title")
                 if title_el is not None and title_el.text:
                     items.append(title_el.text.strip())
@@ -207,38 +265,50 @@ def fetch_product_hunt_us():
         pass
     return items
 
-def fetch_reddit_opportunities():
-    subreddits = ["SideProject", "ProductivityApps", "BuyItForLife"]
+def fetch_reddit_digital_opportunities():
+    subreddits = ["SideProject", "ProductivityApps", "Notion", "ChatGPTPro", "SaaS", "n8n", "Excel"]
     found = []
-    headers = {"User-Agent": "Mozilla/5.0 (compatible; FaroGlobalBot/1.0)"}
+    headers = {"User-Agent": "Mozilla/5.0 (compatible; FaroGlobalDigitalBot/3.0)"}
     for sub in subreddits:
         try:
-            url = f"https://www.reddit.com/r/{sub}/top.json?t=day&limit=4"
+            url = f"https://www.reddit.com/r/{sub}/top.json?t=day&limit=6"
             resp = requests.get(url, headers=headers, timeout=8)
             if resp.status_code == 200:
                 posts = resp.json().get("data", {}).get("children", [])
                 for post in posts:
                     title = post.get("data", {}).get("title", "").strip()
-                    if 8 <= len(title) <= 85:
+                    if 8 <= len(title) <= 90:
                         found.append(title)
         except Exception:
             continue
     return found
 
-def save_opportunity(c, conn, term_origin, term_br, continent, region_label, source_name, geo_code="US"):
-    fmt = classify_format(term_br)
-    offer_tag = "acesso_imediato" if fmt in ("Cursos & IA", "Templates & Planilhas") else "ticket_baixo"
-    price_prefix = "Modalidade" if fmt == "Cursos & IA" else "Faixa de"
-    price_value = "ACESSO IMEDIATO" if fmt == "Cursos & IA" else "R$ 79"
-    social_proof = "★ 4.8 • Captado Ao Vivo • Radar 24h"
-    desc = f"Oportunidade internacional captada via {source_name} ({region_label}) antes da saturação no Brasil." if geo_code != "BR" else f"Tendência em alta captada via {source_name}."
-    why = f"Sinal validado em {region_label} pela fonte {source_name} com alto potencial de conversão."
-    audience = "Empreendedores digitais, profissionais buscando produtividade ou consumidores de novidades."
+def save_digital_opportunity(c, conn, term_origin, term_br, continent, region_label, source_name, geo_code="US"):
+    if not is_digital_opportunity(term_origin) or not is_digital_opportunity(term_br):
+        return
+
+    fmt = classify_digital_format(term_br)
+    if fmt == "Ferramentas & Micro-SaaS":
+        offer_tag = "recorrencia"
+        price_prefix = "Modalidade"
+        price_value = "PLANO GRÁTIS + PRO"
+    elif fmt in ("Templates & Planilhas", "E-books & Guias Práticos"):
+        offer_tag = "ticket_baixo"
+        price_prefix = "A partir de"
+        price_value = "R$ 47"
+    else:
+        offer_tag = "acesso_imediato"
+        price_prefix = "Modalidade"
+        price_value = "ACESSO IMEDIATO"
+
+    social_proof = "★ 4.9 • 100% Digital • Entrega Imediata"
+    desc = f"Ativo digital captado ao vivo via {source_name} ({region_label}) com alta demanda e entrega 100% online." if geo_code != "BR" else f"Produto digital em alta captado via {source_name} com entrega imediata."
+    why = f"Tendência digital validada em {region_label} via {source_name}, sem estoque e com margem escalável."
+    audience = "Empreendedores digitais, profissionais remotos, criadores e estudantes."
     img_url = DEFAULT_IMAGES.get(fmt)
     trend_url = f"https://trends.google.com/trends/explore?geo={geo_code}&q={requests.utils.quote(term_origin)}"
-    br_url = f"https://lista.mercadolivre.com.br/{requests.utils.quote(term_br)}"
-    supp_url = build_supplier_url(fmt, term_origin, term_br)
-    gap_score = 95 if geo_code in ("US", "GB", "DE") else 92
+    mkt_url = build_digital_marketplace_url(fmt, term_origin, term_br)
+    gap_score = 96 if geo_code in ("US", "GB", "DE") else 93
 
     try:
         c.execute('''
@@ -247,7 +317,7 @@ def save_opportunity(c, conn, term_origin, term_br, continent, region_label, sou
                 why_trending, target_audience, source_name, price_prefix, price_value, social_proof,
                 image_url, is_featured, gap_score, trend_source_url, br_market_url, supplier_url, affiliate_url, created_at
             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        ''', (term_origin, term_br, continent, region_label, fmt, offer_tag, desc, why, audience, source_name, price_prefix, price_value, social_proof, img_url, 0, gap_score, trend_url, br_url, supp_url, br_url, datetime.now().strftime("%d/%m/%Y %H:%M")))
+        ''', (term_origin, term_br, continent, region_label, fmt, offer_tag, desc, why, audience, source_name, price_prefix, price_value, social_proof, img_url, 0, gap_score, trend_url, mkt_url, mkt_url, mkt_url, datetime.now().strftime("%d/%m/%Y %H:%M")))
         conn.commit()
     except sqlite3.IntegrityError:
         pass
@@ -257,52 +327,66 @@ def run_radar_cycle(nicho="geral"):
     c = conn.cursor()
     translator = GoogleTranslator(source='auto', target='pt')
 
-    br_prefixes = ["melhor curso de ", "ferramenta de ia para ", "planilha de ", "melhor produto para "]
+    # 1. Brasil (100% Digital - Lista Ampliada)
+    br_prefixes = [
+        "melhor curso de ia ",
+        "ferramenta de ia para ",
+        "planilha automatica de ",
+        "template notion para ",
+        "ebook guia pratico de ",
+        "prompts chatgpt para ",
+        "pack canva editavel ",
+        "automacao n8n para "
+    ]
     for term in fetch_google_trends_rss("BR") + fetch_native_autocomplete("br", "pt-BR", br_prefixes):
-        if is_commercial_opportunity(term, nicho):
-            save_opportunity(c, conn, term, term.title(), "Brasil", "Brasil 🇧🇷", "Radar Nacional BR", "BR")
+        if is_digital_opportunity(term, nicho):
+            save_digital_opportunity(c, conn, term, term.title(), "Brasil", "Brasil 🇧🇷", "Radar Digital BR", "BR")
 
     if nicho == "brasil":
         conn.close()
         return
 
+    # 2. Mercados Internacionais (EUA, Europa e América do Sul — 100% Digital)
     intl_configs = [
-        ("US", "us", "en", "Estados Unidos", "Estados Unidos 🇺🇸", ["best ai tool for ", "best notion template for ", "ai course for "]),
-        ("GB", "gb", "en-GB", "Europa", "Europa (Reino Unido) 🇬🇧", ["best ai workflow ", "best productivity template ", "viral gadget "]),
-        ("DE", "de", "de", "Europa", "Europa (Alemanha) 🇩🇪", ["beste ki tool ", "notion vorlage ", "online kurs "]),
+        ("US", "us", "en", "Estados Unidos", "Estados Unidos 🇺🇸", ["best ai tool for ", "best notion template for ", "ai automation course ", "chatgpt prompts for ", "micro saas for ", "excel dashboard template "]),
+        ("GB", "gb", "en-GB", "Europa", "Europa (Reino Unido) 🇬🇧", ["best ai workflow ", "notion system template ", "micro saas tool ", "ai productivity app "]),
+        ("DE", "de", "de", "Europa", "Europa (Alemanha) 🇩🇪", ["beste ki tool ", "notion vorlage ", "ki kurs ", "excel vorlage "]),
         ("FR", "fr", "fr", "Europa", "Europa (França) 🇫🇷", ["meilleur outil ia ", "modele notion ", "formation ia "]),
-        ("AR", "ar", "es-419", "América do Sul", "Argentina 🇦🇷", ["mejor curso de ", "plantilla excel ", "herramienta ia "]),
-        ("CL", "cl", "es-419", "América do Sul", "Chile 🇨🇱", ["curso de ia ", "plantilla notion ", "mejor producto "]),
-        ("CO", "co", "es-419", "América do Sul", "Colômbia 🇨🇴", ["curso ecommerce ", "herramienta ia ", "plantilla finanzas "])
+        ("ES", "es", "es", "Europa", "Europa (Espanha) 🇪🇸", ["mejor herramienta ia ", "plantilla notion ", "curso inteligencia artificial "]),
+        ("AR", "ar", "es-419", "América do Sul", "Argentina 🇦🇷", ["mejor curso de ia ", "plantilla excel ", "herramienta ia ", "plantilla notion "]),
+        ("CL", "cl", "es-419", "América do Sul", "Chile 🇨🇱", ["curso de ia ", "plantilla notion ", "plantilla finanzas "]),
+        ("CO", "co", "es-419", "América do Sul", "Colômbia 🇨🇴", ["curso productos digitales ", "herramienta ia ", "plantilla automatizada "])
     ]
 
     for geo, gl, hl, continent, region_label, prefixes in intl_configs:
         raw_terms = fetch_google_trends_rss(geo) + fetch_native_autocomplete(gl, hl, prefixes)
         for term in raw_terms:
-            if not is_commercial_opportunity(term, nicho):
+            if not is_digital_opportunity(term, nicho):
                 continue
             try:
                 term_br = translator.translate(term).title()
-                save_opportunity(c, conn, term, term_br, continent, region_label, f"Radar Nativo {geo}", geo)
-                time.sleep(0.35)
+                save_digital_opportunity(c, conn, term, term_br, continent, region_label, f"Radar Digital {geo}", geo)
+                time.sleep(0.3)
             except Exception:
                 continue
 
-    if nicho in ("geral", "ia"):
+    # 3. Product Hunt US (Ferramentas & Micro-SaaS)
+    if nicho in ("geral", "ia", "saas"):
         for ph_item in fetch_product_hunt_us():
             try:
                 term_br = translator.translate(ph_item)
-                save_opportunity(c, conn, ph_item, term_br, "Estados Unidos", "Estados Unidos 🇺🇸", "Product Hunt US", "US")
-                time.sleep(0.35)
+                save_digital_opportunity(c, conn, ph_item, term_br, "Estados Unidos", "Estados Unidos 🇺🇸", "Product Hunt US", "US")
+                time.sleep(0.3)
             except Exception:
                 continue
 
-    for rd_item in fetch_reddit_opportunities():
-        if is_commercial_opportunity(rd_item, nicho):
+    # 4. Comunidades Digitais Reddit
+    for rd_item in fetch_reddit_digital_opportunities():
+        if is_digital_opportunity(rd_item, nicho):
             try:
                 term_br = translator.translate(rd_item)
-                save_opportunity(c, conn, rd_item, term_br, "Estados Unidos", "Estados Unidos 🇺🇸", "Reddit Trending US/EU", "US")
-                time.sleep(0.35)
+                save_digital_opportunity(c, conn, rd_item, term_br, "Estados Unidos", "Estados Unidos 🇺🇸", "Comunidades Digitais US/EU", "US")
+                time.sleep(0.3)
             except Exception:
                 continue
 
@@ -328,474 +412,21 @@ LOGO_SVG = """
 </svg>
 """
 
-# --- 1. VITRINE PÚBLICA COM VALORES EM AMARELO-OURO DE ALTA DETECÇÃO VISUAL ---
+# --- 1. VITRINE PÚBLICA 100% PRODUTOS DIGITAIS ---
 PUBLIC_HTML = f"""
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Faro Global • Radar de Tendências & Mais Vendidos</title>
+    <title>Faro Global • Radar de Produtos Digitais & IA</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans antialiased">
     <nav class="pt-5 px-4 flex justify-center">
         <div class="bg-white/95 backdrop-blur border border-slate-200 shadow-sm rounded-full px-5 py-2 flex items-center gap-4 text-xs font-semibold">
-            <span class="text-emerald-600 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Curadoria Ativa 24/7</span>
+            <span class="text-emerald-600 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> 100% Produtos Digitais</span>
             <span class="text-slate-300">|</span>
             <a href="#destaques" class="text-slate-700 hover:text-emerald-600 transition">Top Destaques</a>
             <span class="text-slate-300">|</span>
-            <a href="#vitrine" class="text-slate-700 hover:text-emerald-600 transition">Catálogo Completo</a>
-            <span class="text-slate-300">|</span>
-            <a href="/admin" class="text-[#0A2540] hover:text-emerald-600 font-bold transition">Painel Admin</a>
-        </div>
-    </nav>
-
-    <header class="max-w-5xl mx-auto px-4 pt-10 pb-8 text-center">
-        {LOGO_SVG}
-        <h1 class="mt-3 text-3xl md:text-5xl font-black tracking-tight">
-            <span class="text-[#0A2540]">FARO</span> <span class="text-emerald-500">GLOBAL</span>
-        </h1>
-        <p class="text-[11px] font-bold tracking-[0.22em] text-[#0A2540] uppercase mt-1">Radar de Tendências & Mais Vendidos</p>
-        <p class="mt-4 text-slate-600 text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
-            Descubra os produtos e cursos mais vendidos no <strong>Brasil</strong> e acesse ferramentas validadas da <strong>América do Sul</strong>, <strong>Estados Unidos</strong> e <strong>Europa</strong>.
-        </p>
-
-        <div id="vitrine" class="mt-8 max-w-3xl mx-auto space-y-3.5">
-            <input type="text" id="searchInput" onkeyup="filterCards()" placeholder="🔍 Buscar produto mais vendido, curso de IA, planilha ou termo..." class="w-full bg-white border border-slate-300 rounded-2xl px-5 py-3.5 text-sm shadow-sm focus:outline-none focus:border-emerald-500">
-
-            <div class="flex flex-wrap justify-center gap-2 text-xs font-bold">
-                <button onclick="setContinent('ALL', this)" class="cont-btn bg-[#0A2540] text-white px-4 py-2 rounded-full transition">🌍 Todos os Mercados</button>
-                <button onclick="setContinent('Brasil', this)" class="cont-btn bg-emerald-50 text-emerald-800 border border-emerald-300 hover:bg-emerald-100 px-4 py-2 rounded-full transition">🇧🇷 Brasil • Mais Vendidos</button>
-                <button onclick="setContinent('América do Sul', this)" class="cont-btn bg-white text-slate-600 border border-slate-200 hover:border-slate-400 px-4 py-2 rounded-full transition">🌎 América do Sul</button>
-                <button onclick="setContinent('Estados Unidos', this)" class="cont-btn bg-white text-slate-600 border border-slate-200 hover:border-slate-400 px-4 py-2 rounded-full transition">🇺🇸 Estados Unidos</button>
-                <button onclick="setContinent('Europa', this)" class="cont-btn bg-white text-slate-600 border border-slate-200 hover:border-slate-400 px-4 py-2 rounded-full transition">🇪🇺 Europa</button>
-            </div>
-
-            <div class="flex flex-wrap justify-center gap-2 text-xs font-semibold">
-                <button onclick="setCategory('ALL', this)" class="cat-btn bg-slate-800 text-white px-3.5 py-1.5 rounded-full transition">Todas as Categorias</button>
-                <button onclick="setCategory('Produtos Validados', this)" class="cat-btn bg-white text-slate-600 border border-slate-200 hover:border-slate-400 px-3.5 py-1.5 rounded-full transition">Produtos Validados</button>
-                <button onclick="setCategory('Cursos & IA', this)" class="cat-btn bg-white text-slate-600 border border-slate-200 hover:border-slate-400 px-3.5 py-1.5 rounded-full transition">Cursos & IA</button>
-                <button onclick="setCategory('Templates & Planilhas', this)" class="cat-btn bg-white text-slate-600 border border-slate-200 hover:border-slate-400 px-3.5 py-1.5 rounded-full transition">Templates & Planilhas</button>
-            </div>
-
-            <div class="flex flex-wrap justify-center gap-1.5 text-[11px] font-bold pt-1">
-                <button onclick="setOffer('ALL', this)" class="offer-btn bg-amber-400 text-slate-950 border border-amber-500 px-3 py-1 rounded-full transition">Todas as Ofertas</button>
-                <button onclick="setOffer('ticket_baixo', this)" class="offer-btn bg-white text-slate-600 border border-slate-200 hover:border-amber-400 px-3 py-1 rounded-full transition">💸 Até R$ 100</button>
-                <button onclick="setOffer('recorrencia', this)" class="offer-btn bg-white text-slate-600 border border-slate-200 hover:border-amber-400 px-3 py-1 rounded-full transition">🔄 Uso Diário & Recompra</button>
-                <button onclick="setOffer('acesso_imediato', this)" class="offer-btn bg-white text-slate-600 border border-slate-200 hover:border-amber-400 px-3 py-1 rounded-full transition">⚡ Acesso Digital Imediato</button>
-                <button onclick="setOffer('faixa_media', this)" class="offer-btn bg-white text-slate-600 border border-slate-200 hover:border-amber-400 px-3 py-1 rounded-full transition">💎 R$ 100 – R$ 250</button>
-            </div>
-        </div>
-    </header>
-
-    <!-- TOP 3 ACHADOS DA SEMANA (SEM DUPLICAR NO CATÁLOGO ABAIXO) -->
-    <section id="destaques" class="max-w-5xl mx-auto px-4 mb-10">
-        <div class="text-center mb-5">
-            <span class="bg-amber-300 text-slate-950 text-[11px] font-black uppercase tracking-wider px-3.5 py-1 rounded-full shadow-sm">🔥 Top 3 Achados da Semana</span>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {{% for item in featured_items %}}
-            <div class="bg-white border-2 border-amber-400 rounded-2xl overflow-hidden shadow-md hover:shadow-lg transition flex flex-col justify-between text-center">
-                <div>
-                    <div class="relative h-40 w-full bg-slate-200 overflow-hidden">
-                        <img src="{{{{ item[14] }}}}" alt="{{{{ item[2] }}}}" onerror="this.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80'" class="w-full h-full object-cover">
-                        <span class="absolute top-2.5 left-2.5 bg-amber-400 text-slate-950 text-[10px] font-black uppercase px-2.5 py-1 rounded-full shadow">🔥 Top 3</span>
-                        <span class="absolute top-2.5 right-2.5 bg-slate-900/85 text-white text-[10px] font-bold px-2.5 py-1 rounded-full">{{{{ item[4] }}}}</span>
-                    </div>
-                    <div class="p-5">
-                        <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">{{{{ item[5] }}}}</span>
-                        <h3 class="text-lg font-extrabold text-[#0A2540] leading-snug mt-2">{{{{ item[2] }}}}</h3>
-                        <p class="text-xs text-slate-600 mt-2 leading-relaxed">{{{{ item[7] }}}}</p>
-
-                        <!-- FAIXA DE PREÇO AMARELO-OURO DE ALTA DETECÇÃO VISUAL -->
-                        <div class="mt-3.5 bg-gradient-to-r from-amber-300 via-yellow-300 to-amber-300 border-2 border-amber-400 rounded-xl py-2.5 px-3 shadow-sm">
-                            {{% if 'R$' in item[12] %}}
-                            <div class="flex items-baseline justify-center gap-1.5">
-                                <span class="text-[10px] font-black uppercase tracking-wider text-slate-900">{{{{ item[11] }}}}</span>
-                                <span class="text-2xl font-black text-slate-950 tracking-tight">{{{{ item[12] }}}}</span>
-                            </div>
-                            {{% else %}}
-                            <span class="inline-block bg-[#0A2540] text-amber-300 text-xs font-black tracking-wide px-3 py-1 rounded-lg uppercase">⚡ {{{{ item[12] }}}}</span>
-                            {{% endif %}}
-                            <p class="text-[10px] font-bold text-slate-900 mt-1">{{{{ item[13] }}}}</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="px-5 pb-5">
-                    <a href="{{{{ item[20] }}}}" target="_blank" class="block w-full bg-[#0A2540] hover:bg-emerald-600 text-white font-bold py-3 rounded-xl text-sm transition shadow-sm">
-                        {{{{ 'Acessar Treinamento / Ferramenta →' if item[5] == 'Cursos & IA' else ('Baixar Modelo Pronto →' if item[5] == 'Templates & Planilhas' else 'Conferir Menor Preço →') }}}}
-                    </a>
-                </div>
-            </div>
-            {{% endfor %}}
-        </div>
-    </section>
-
-    <!-- CATÁLOGO COMPLETO (SEM REPETIR O TOP 3) -->
-    <main class="max-w-5xl mx-auto px-4 pb-16">
-        <div class="text-center mb-6">
-            <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-500">
-                Catálogo Completo Monitorado (<span id="visibleCount">{{{{ items|length }}}}</span> Oportunidades)
-            </h2>
-        </div>
-        <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {{% for item in items %}}
-            <div class="opp-card bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between text-center"
-                 data-cont="{{{{ item[3] }}}}"
-                 data-cat="{{{{ item[5] }}}}"
-                 data-offer="{{{{ item[6] }}}}"
-                 data-text="{{{{ item[2]|lower }}}} {{{{ item[1]|lower }}}} {{{{ item[7]|lower }}}} {{{{ item[4]|lower }}}}">
-                <div>
-                    <div class="relative h-36 w-full bg-slate-100 overflow-hidden">
-                        <img src="{{{{ item[14] }}}}" alt="{{{{ item[2] }}}}" onerror="this.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80'" class="w-full h-full object-cover">
-                        <span class="absolute top-2.5 left-2.5 bg-white/95 text-slate-800 text-[10px] font-bold px-2.5 py-1 rounded-full shadow-sm">{{{{ item[4] }}}}</span>
-                        <span class="absolute top-2.5 right-2.5 bg-sky-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-sm">{{{{ item[5] }}}}</span>
-                    </div>
-                    <div class="p-5">
-                        <h3 class="text-base font-extrabold text-[#0A2540] leading-snug">{{{{ item[2] }}}}</h3>
-                        <p class="text-xs text-slate-600 mt-2 leading-relaxed">{{{{ item[7] }}}}</p>
-
-                        <!-- FAIXA DE PREÇO AMARELO-OURO DE ALTA DETECÇÃO VISUAL -->
-                        <div class="mt-3.5 bg-gradient-to-r from-amber-200 via-yellow-200 to-amber-200 border border-amber-400 rounded-xl py-2 px-3 shadow-sm">
-                            {{% if 'R$' in item[12] %}}
-                            <div class="flex items-baseline justify-center gap-1.5">
-                                <span class="text-[10px] font-black uppercase tracking-wider text-slate-800">{{{{ item[11] }}}}</span>
-                                <span class="text-2xl font-black text-slate-950 tracking-tight">{{{{ item[12] }}}}</span>
-                            </div>
-                            {{% else %}}
-                            <span class="inline-block bg-[#0A2540] text-amber-300 text-[11px] font-black tracking-wide px-2.5 py-1 rounded-lg uppercase">⚡ {{{{ item[12] }}}}</span>
-                            {{% endif %}}
-                            <p class="text-[10px] font-bold text-slate-800 mt-1">{{{{ item[13] }}}}</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="px-5 pb-5">
-                    <a href="{{{{ item[20] }}}}" target="_blank" class="block w-full bg-[#0A2540] hover:bg-emerald-600 text-white font-bold py-2.5 rounded-xl text-xs transition shadow-sm">
-                        {{{{ 'Acessar Treinamento / Ferramenta →' if item[5] == 'Cursos & IA' else ('Baixar Modelo Pronto →' if item[5] == 'Templates & Planilhas' else 'Conferir Menor Preço →') }}}}
-                    </a>
-                </div>
-            </div>
-            {{% endfor %}}
-        </div>
-        <div id="emptyState" class="hidden text-center py-12 bg-white rounded-2xl border border-slate-200 mt-4">
-            <p class="text-slate-600 font-bold text-sm">Nenhuma oportunidade encontrada com essa combinação de filtros.</p>
-            <button onclick="resetFilters()" class="mt-3 text-xs font-bold text-emerald-600 hover:underline">Limpar todos os filtros</button>
-        </div>
-    </main>
-
-    <footer class="border-t border-slate-200 bg-white py-8 px-4 text-center text-xs text-slate-500">
-        <p class="font-bold text-[#0A2540]">FARO GLOBAL • Inteligência Comercial & Curadoria de Tendências</p>
-        <p class="mt-1">Monitoramento contínuo no Brasil, América do Sul, Estados Unidos e Europa.</p>
-    </footer>
-
-    <script>
-        let currentCont = 'ALL';
-        let currentCat = 'ALL';
-        let currentOffer = 'ALL';
-
-        function setContinent(val, btn) {{
-            currentCont = val;
-            document.querySelectorAll('.cont-btn').forEach(b => {{
-                b.className = 'cont-btn bg-white text-slate-600 border border-slate-200 hover:border-slate-400 px-4 py-2 rounded-full transition';
-            }});
-            btn.className = 'cont-btn bg-[#0A2540] text-white px-4 py-2 rounded-full transition';
-            filterCards();
-        }}
-
-        function setCategory(val, btn) {{
-            currentCat = val;
-            document.querySelectorAll('.cat-btn').forEach(b => {{
-                b.className = 'cat-btn bg-white text-slate-600 border border-slate-200 hover:border-slate-400 px-3.5 py-1.5 rounded-full transition';
-            }});
-            btn.className = 'cat-btn bg-slate-800 text-white px-3.5 py-1.5 rounded-full transition';
-            filterCards();
-        }}
-
-        function setOffer(val, btn) {{
-            currentOffer = val;
-            document.querySelectorAll('.offer-btn').forEach(b => {{
-                b.className = 'offer-btn bg-white text-slate-600 border border-slate-200 hover:border-amber-400 px-3 py-1 rounded-full transition';
-            }});
-            btn.className = 'offer-btn bg-amber-400 text-slate-950 border border-amber-500 px-3 py-1 rounded-full transition';
-            filterCards();
-        }}
-
-        function filterCards() {{
-            const query = document.getElementById('searchInput').value.toLowerCase().trim();
-            const cards = document.querySelectorAll('.opp-card');
-            let visible = 0;
-
-            cards.forEach(card => {{
-                const cont = card.getAttribute('data-cont');
-                const cat = card.getAttribute('data-cat');
-                const offer = card.getAttribute('data-offer');
-                const text = card.getAttribute('data-text');
-
-                const matchCont = (currentCont === 'ALL' || cont === currentCont);
-                const matchCat = (currentCat === 'ALL' || cat === currentCat);
-                const matchOffer = (currentOffer === 'ALL' || offer === currentOffer);
-                const matchText = (!query || text.includes(query));
-
-                if (matchCont && matchCat && matchOffer && matchText) {{
-                    card.style.display = 'flex';
-                    visible++;
-                }} else {{
-                    card.style.display = 'none';
-                }}
-            }});
-
-            document.getElementById('visibleCount').innerText = visible;
-            document.getElementById('emptyState').style.display = visible === 0 ? 'block' : 'none';
-        }}
-
-        function resetFilters() {{
-            document.getElementById('searchInput').value = '';
-            currentCont = 'ALL';
-            currentCat = 'ALL';
-            currentOffer = 'ALL';
-            filterCards();
-        }}
-    </script>
-</body>
-</html>
-"""
-
-# --- 2. TELA DE LOGIN ADMINISTRATIVO ---
-LOGIN_HTML = """
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Admin • Faro Global</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-slate-900 text-slate-100 min-h-screen flex items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-slate-800 border border-slate-700 rounded-2xl p-7 shadow-xl">
-        <div class="text-center mb-6">
-            <h1 class="text-2xl font-black tracking-tight text-white">FARO <span class="text-emerald-400">GLOBAL</span></h1>
-            <p class="text-xs text-slate-400 mt-1">Acesso Restrito • Painel de Controle</p>
-        </div>
-        {% if error %}
-        <div class="bg-red-500/20 border border-red-500/50 text-red-200 text-xs font-semibold p-3 rounded-xl mb-4 text-center">
-            {{ error }}
-        </div>
-        {% endif %}
-        <form method="POST" class="space-y-4">
-            <div>
-                <label class="block text-xs font-bold text-slate-300 mb-1.5">Senha Administrativa</label>
-                <input type="password" name="password" required placeholder="••••••••••••"
-                       class="w-full bg-slate-900 border border-slate-600 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-400">
-            </div>
-            <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black py-3 rounded-xl text-sm transition">
-                Entrar no Painel →
-            </button>
-        </form>
-        <div class="mt-5 text-center">
-            <a href="/" class="text-xs text-slate-400 hover:text-white transition">← Voltar para a Vitrine Pública</a>
-        </div>
-    </div>
-</body>
-</html>
-"""
-
-# --- 3. PAINEL ADMINISTRATIVO COMPLETO ---
-ADMIN_HTML = """
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Painel Admin • Faro Global</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-slate-100 text-slate-900 font-sans antialiased">
-    <header class="bg-[#0A2540] text-white py-4 px-6 shadow">
-        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
-            <div>
-                <h1 class="text-lg font-black tracking-tight">FARO <span class="text-emerald-400">GLOBAL</span> • ADMIN</h1>
-                <p class="text-[11px] text-slate-300">Gestão de Oportunidades, Links de Afiliado & Varredura 24h</p>
-            </div>
-            <div class="flex items-center gap-3 text-xs font-bold">
-                <a href="/" target="_blank" class="bg-white/10 hover:bg-white/20 px-3.5 py-2 rounded-lg transition">Ver Vitrine ↗</a>
-                <a href="/admin/logout" class="bg-red-500/80 hover:bg-red-600 px-3.5 py-2 rounded-lg transition">Sair</a>
-            </div>
-        </div>
-    </header>
-
-    <main class="max-w-6xl mx-auto px-4 py-8 space-y-8">
-        {% if msg %}
-        <div class="bg-emerald-100 border border-emerald-400 text-emerald-900 px-4 py-3 rounded-xl text-xs font-bold">
-            {{ msg }}
-        </div>
-        {% endif %}
-
-        <!-- CONTROLE DO RADAR AUTOMÁTICO -->
-        <section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-            <h2 class="text-sm font-black uppercase tracking-wider text-[#0A2540] mb-3">📡 Disparar Varredura Manual (Radar 24h)</h2>
-            <div class="flex flex-wrap gap-2.5 text-xs font-bold">
-                <form method="POST" action="/admin/scan">
-                    <input type="hidden" name="nicho" value="geral">
-                    <button type="submit" class="bg-[#0A2540] hover:bg-slate-800 text-white px-4 py-2.5 rounded-xl transition">🌍 Varredura Global Completa</button>
-                </form>
-                <form method="POST" action="/admin/scan">
-                    <input type="hidden" name="nicho" value="brasil">
-                    <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl transition">🇧🇷 Somente Brasil</button>
-                </form>
-                <form method="POST" action="/admin/scan">
-                    <input type="hidden" name="nicho" value="ia">
-                    <button type="submit" class="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2.5 rounded-xl transition">🤖 Foco Cursos & IA</button>
-                </form>
-                <form method="POST" action="/admin/scan">
-                    <input type="hidden" name="nicho" value="planilhas">
-                    <button type="submit" class="bg-amber-500 hover:bg-amber-600 text-slate-950 px-4 py-2.5 rounded-xl transition">📊 Foco Planilhas & Notion</button>
-                </form>
-            </div>
-        </section>
-
-        <!-- ADICIONAR NOVA OPORTUNIDADE MANUAL -->
-        <section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-            <h2 class="text-sm font-black uppercase tracking-wider text-[#0A2540] mb-4">➕ Cadastrar Nova Oportunidade / Produto Afiliado</h2>
-            <form method="POST" action="/admin/add" class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-                <input type="text" name="term_br" required placeholder="Título Comercial (Ex: Creatina Pura 300g)" class="border border-slate-300 rounded-xl px-3.5 py-2.5">
-                <input type="text" name="term_origin" required placeholder="Termo Original / Único (Ex: Creatina 300g BR)" class="border border-slate-300 rounded-xl px-3.5 py-2.5">
-                <select name="continent" class="border border-slate-300 rounded-xl px-3.5 py-2.5">
-                    <option value="Brasil">Brasil</option>
-                    <option value="Estados Unidos">Estados Unidos</option>
-                    <option value="Europa">Europa</option>
-                    <option value="América do Sul">América do Sul</option>
-                </select>
-                <input type="text" name="region" value="Brasil 🇧🇷" placeholder="Rótulo Região (Ex: Brasil 🇧🇷)" class="border border-slate-300 rounded-xl px-3.5 py-2.5">
-                <select name="format_type" class="border border-slate-300 rounded-xl px-3.5 py-2.5">
-                    <option value="Produtos Validados">Produtos Validados</option>
-                    <option value="Cursos & IA">Cursos & IA</option>
-                    <option value="Templates & Planilhas">Templates & Planilhas</option>
-                </select>
-                <select name="offer_tag" class="border border-slate-300 rounded-xl px-3.5 py-2.5">
-                    <option value="ticket_baixo">💸 Até R$ 100</option>
-                    <option value="recorrencia">🔄 Uso Diário & Recompra</option>
-                    <option value="acesso_imediato">⚡ Acesso Digital Imediato</option>
-                    <option value="faixa_media">💎 R$ 100 – R$ 250</option>
-                </select>
-                <input type="text" name="price_prefix" value="A partir de" placeholder="Prefixo (Ex: A partir de / Modalidade)" class="border border-slate-300 rounded-xl px-3.5 py-2.5">
-                <input type="text" name="price_value" value="R$ 79" placeholder="Valor (Ex: R$ 79 ou ACESSO IMEDIATO)" class="border border-slate-300 rounded-xl px-3.5 py-2.5">
-                <input type="text" name="social_proof" value="★ 4.9 • Validado • Alta Conversão" placeholder="Prova Social" class="border border-slate-300 rounded-xl px-3.5 py-2.5">
-                <input type="url" name="image_url" value="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80" placeholder="URL da Imagem" class="border border-slate-300 rounded-xl px-3.5 py-2.5 md:col-span-2">
-                <label class="flex items-center gap-2 font-bold text-slate-700 px-2">
-                    <input type="checkbox" name="is_featured" value="1" class="w-4 h-4"> Destacar no Top 3
-                </label>
-                <input type="url" name="affiliate_url" required placeholder="Link de Afiliado / Checkout (https://...)" class="border border-slate-300 rounded-xl px-3.5 py-2.5 md:col-span-2">
-                <input type="text" name="description" required placeholder="Descrição curta persuasiva para o card" class="border border-slate-300 rounded-xl px-3.5 py-2.5">
-                <button type="submit" class="md:col-span-3 bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3 rounded-xl transition">
-                    Salvar na Vitrine →
-                </button>
-            </form>
-        </section>
-
-        <!-- LISTA DE PRODUTOS CADASTRADOS -->
-        <section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm overflow-x-auto">
-            <h2 class="text-sm font-black uppercase tracking-wider text-[#0A2540] mb-4">📦 Itens Ativos na Vitrine ({{ items|length }})</h2>
-            <table class="w-full text-left border-collapse text-xs">
-                <thead>
-                    <tr class="border-b border-slate-200 text-slate-500 uppercase">
-                        <th class="py-2.5 px-2">Top 3</th>
-                        <th class="py-2.5 px-2">Produto / Termo BR</th>
-                        <th class="py-2.5 px-2">Mercado / Cat.</th>
-                        <th class="py-2.5 px-2">Preço & Link Afiliado</th>
-                        <th class="py-2.5 px-2 text-right">Ações</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                    {% for item in items %}
-                    <tr class="hover:bg-slate-50">
-                        <td class="py-3 px-2">
-                            <form method="POST" action="/admin/toggle_featured/{{ item[0] }}">
-                                <button type="submit" class="px-2.5 py-1 rounded-full font-black {{ 'bg-amber-400 text-slate-950' if item[15] == 1 else 'bg-slate-200 text-slate-600' }}">
-                                    {{ '🔥 SIM' if item[15] == 1 else 'Não' }}
-                                </button>
-                            </form>
-                        </td>
-                        <td class="py-3 px-2">
-                            <div class="font-bold text-[#0A2540]">{{ item[2] }}</div>
-                            <div class="text-[11px] text-slate-400">{{ item[10] }} • {{ item[21] }}</div>
-                        </td>
-                        <td class="py-3 px-2">
-                            <div class="font-semibold">{{ item[4] }}</div>
-                            <div class="text-[11px] text-emerald-700">{{ item[5] }}</div>
-                        </td>
-                        <td class="py-3 px-2">
-                            <form method="POST" action="/admin/update/{{ item[0] }}" class="flex flex-wrap items-center gap-1.5">
-                                <input type="text" name="price_value" value="{{ item[12] }}" class="w-28 border border-slate-300 rounded-lg px-2 py-1 font-bold">
-                                <input type="url" name="affiliate_url" value="{{ item[20] }}" class="w-48 border border-slate-300 rounded-lg px-2 py-1">
-                                <button type="submit" class="bg-[#0A2540] text-white px-2.5 py-1 rounded-lg font-bold hover:bg-emerald-600">Salvar</button>
-                            </form>
-                        </td>
-                        <td class="py-3 px-2 text-right">
-                            <form method="POST" action="/admin/delete/{{ item[0] }}" onsubmit="return confirm('Remover este item da vitrine?');">
-                                <button type="submit" class="text-red-600 hover:underline font-bold">Excluir</button>
-                            </form>
-                        </td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </section>
-    </main>
-</body>
-</html>
-"""
-
-# --- ROTAS DA APLICAÇÃO ---
-@app.route("/")
-def index():
-    conn = sqlite3.connect(DB_PATH)
-    c = conn.cursor()
-    c.execute("SELECT * FROM opportunities WHERE is_featured = 1 ORDER BY gap_score DESC, id DESC LIMIT 3")
-    featured_items = c.fetchall()
-    c.execute("SELECT * FROM opportunities WHERE is_featured = 0 ORDER BY gap_score DESC, id DESC")
-    items = c.fetchall()
-    conn.close()
-    return render_template_string(PUBLIC_HTML, featured_items=featured_items, items=items)
-
-@app.route("/admin/login", methods=["GET", "POST"])
-def admin_login():
-    ip = request.headers.get("X-Forwarded-For", request.remote_addr)
-    if is_ip_blocked(ip):
-        return render_template_string(LOGIN_HTML, error="Muitas tentativas falhas. Tente novamente em 30 minutos."), 429
-
-    if request.method == "POST":
-        password = request.form.get("password", "")
-        if password == ADMIN_PASSWORD:
-            session["admin_logged_in"] = True
-            return redirect(url_for("admin_panel"))
-        register_failed_login(ip)
-        return render_template_string(LOGIN_HTML, error="Senha incorreta."), 401
-
-    return render_template_string(LOGIN_HTML, error=None)
-
-@app.route("/admin/logout")
-def admin_logout():
-    session.clear()
-    return redirect(url_for("index"))
-
-@app.route("/admin")
-@login_required
-def admin_panel():
-    conn = sqlite3.connect(DB_PATH)
-    c = conn.cursor()
-    c.execute("SELECT * FROM opportunities ORDER BY is_featured DESC, id DESC")
-    items = c.fetchall()
-    conn.close()
-    msg = request.args.get("msg")
-    return render_template_string(ADMIN_HTML, items=items, msg=msg)
-
-@app.route("/admin/scan", methods=["POST"])
-@login_required
-def admin_scan():
-    nicho = request.form.get("nicho", "geral")
-    threading.Thread(target=run_radar_cycle, args=(nicho,), daemon=True).start()
-    return redirect(url_for("admin_panel", msg=f"Varredura '{nicho.upper()}' iniciada em segundo plano! Atualize a página em alguns segundos."))
-
-@app.route("/admin/add", methods=["POST"])
-@login_required
-def admin_add():
-    term_br = request.form.get("term_br", "").strip()
-    term_origin = request.form.get("
+            <a href="#vitrine" class="text-slate-700 hover:text-emerald-600 transition">Catálogo Digital</a>
+            <span class="
