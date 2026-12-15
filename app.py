@@ -1,4 +1,5 @@
 import os
+import re
 import json
 import sqlite3
 import threading
@@ -70,13 +71,18 @@ def init_db():
             status TEXT DEFAULT 'draft',
             affiliate_url TEXT,
             created_at TEXT,
-            demand_score INTEGER DEFAULT 85
+            demand_score INTEGER DEFAULT 85,
+            price_label TEXT DEFAULT 'Consultar Oferta'
         )
     ''')
-    try:
-        c.execute("ALTER TABLE products ADD COLUMN demand_score INTEGER DEFAULT 85")
-    except sqlite3.OperationalError:
-        pass
+    for col_sql in [
+        "ALTER TABLE products ADD COLUMN demand_score INTEGER DEFAULT 85",
+        "ALTER TABLE products ADD COLUMN price_label TEXT DEFAULT 'Consultar Oferta'"
+    ]:
+        try:
+            c.execute(col_sql)
+        except sqlite3.OperationalError:
+            pass
     conn.commit()
 
     c.execute("SELECT COUNT(*) FROM products")
@@ -97,7 +103,7 @@ def init_db():
                 "Empreendedores digitais, gestores de tráfego, agências e profissionais que buscam escala.",
                 "n8n Official", "Acesso Gratuito + Planos Cloud", "★ 4.9 • Top Validado • 100% Online",
                 "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80",
-                1, "published", "https://n8n.io/workflows/", now_str, 98
+                1, "published", "https://n8n.io/workflows/", now_str, 98, "Plano Grátis / Cloud"
             ),
             (
                 "https://www.notion.so/templates/category/second-brain",
@@ -113,7 +119,7 @@ def init_db():
                 "Estudantes, freelancers, criadores de conteúdo e gestores que querem organizar toda a rotina.",
                 "Notion Marketplace", "Acesso Vitalício após duplicação", "★ 4.9 • Mais Baixado • Modelo Notion",
                 "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=800&q=80",
-                1, "published", "https://www.notion.so/templates/category/second-brain", now_str, 96
+                1, "published", "https://www.notion.so/templates/category/second-brain", now_str, 96, "A partir de US$ 19"
             ),
             (
                 "https://www.heygen.com/",
@@ -129,15 +135,15 @@ def init_db():
                 "Criadores de conteúdo, infoprodutores, professores e equipes de marketing.",
                 "Plataforma Web Oficial", "Teste Grátis Disponível", "★ 4.9 • Líder Global IA • 100% Online",
                 "https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=800&q=80",
-                1, "published", "https://www.heygen.com/", now_str, 95
+                1, "published", "https://www.heygen.com/", now_str, 95, "Teste Grátis"
             )
         ]
         c.executemany('''
             INSERT OR IGNORE INTO products (
                 source_url, title, continent, region, format_type, offer_tag, summary,
                 features_json, target_audience, platform_name, guarantee, social_proof,
-                image_url, is_featured, status, affiliate_url, created_at, demand_score
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                image_url, is_featured, status, affiliate_url, created_at, demand_score, price_label
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ''', seed_items)
         conn.commit()
     conn.close()
@@ -151,24 +157,47 @@ DEFAULT_IMAGES = {
     "E-books & Guias Práticos": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80"
 }
 
+def extract_og_image(url, fallback_img):
+    try:
+        resp = requests.get(
+            url,
+            headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"},
+            timeout=6
+        )
+        if resp.status_code == 200:
+            match = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']', resp.text, re.IGNORECASE)
+            if not match:
+                match = re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']', resp.text, re.IGNORECASE)
+            if match:
+                img = match.group(1).strip()
+                if img.startswith("http"):
+                    return img
+    except Exception:
+        pass
+    return fallback_img
+
+def detect_price_fallback(text):
+    match = re.search(r'(R\$\s?\d{1,3}(?:\.\d{3})*(?:,\d{2})?|US\$\s?\d+(?:\.\d{2})?)', text, re.IGNORECASE)
+    return match.group(1) if match else "Consultar Oferta"
+
 NICHE_QUERIES = {
     "geral": [
-        ('site:hotmart.com/pt-br/marketplace/produtos "curso" OR "planilha"', "Brasil", "Brasil 🇧🇷", "Hotmart Marketplace"),
-        ('site:pay.kiwify.com.br "garantia" OR "acesso"', "Brasil", "Brasil 🇧🇷", "Kiwify Checkout"),
-        ('site:sun.eduzz.com OR site:chk.eduzz.com "garantia"', "Brasil", "Brasil 🇧🇷", "Eduzz Checkout"),
+        ('site:hotmart.com/pt-br/marketplace/produtos "R$" ("curso" OR "planilha")', "Brasil", "Brasil 🇧🇷", "Hotmart Marketplace"),
+        ('site:pay.kiwify.com.br ("R$" OR "garantia")', "Brasil", "Brasil 🇧🇷", "Kiwify Checkout"),
+        ('site:sun.eduzz.com OR site:chk.eduzz.com ("R$" OR "garantia")', "Brasil", "Brasil 🇧🇷", "Eduzz Checkout"),
         ('site:producthunt.com/products "AI"', "Estados Unidos", "Estados Unidos 🇺🇸", "Product Hunt US")
     ],
     "brasil": [
-        ('site:hotmart.com/pt-br/marketplace/produtos "planilha"', "Brasil", "Brasil 🇧🇷", "Hotmart Planilhas"),
-        ('site:hotmart.com/pt-br/marketplace/produtos "inteligência artificial" OR "marketing"', "Brasil", "Brasil 🇧🇷", "Hotmart Cursos"),
-        ('site:pay.kiwify.com.br "planilha" OR "método"', "Brasil", "Brasil 🇧🇷", "Kiwify BR")
+        ('site:hotmart.com/pt-br/marketplace/produtos "planilha" "R$"', "Brasil", "Brasil 🇧🇷", "Hotmart Planilhas"),
+        ('site:hotmart.com/pt-br/marketplace/produtos ("inteligência artificial" OR "marketing") "R$"', "Brasil", "Brasil 🇧🇷", "Hotmart Cursos"),
+        ('site:pay.kiwify.com.br ("planilha" OR "método")', "Brasil", "Brasil 🇧🇷", "Kiwify BR")
     ],
     "ia": [
-        ('site:hotmart.com/pt-br/marketplace/produtos "inteligência artificial" OR "chatgpt"', "Brasil", "Brasil 🇧🇷", "Hotmart IA"),
+        ('site:hotmart.com/pt-br/marketplace/produtos ("inteligência artificial" OR "chatgpt")', "Brasil", "Brasil 🇧🇷", "Hotmart IA"),
         ('site:producthunt.com/products "AI agent" OR "AI tool"', "Estados Unidos", "Estados Unidos 🇺🇸", "Product Hunt US")
     ],
     "planilhas": [
-        ('site:hotmart.com/pt-br/marketplace/produtos "planilha" OR "excel"', "Brasil", "Brasil 🇧🇷", "Hotmart Planilhas"),
+        ('site:hotmart.com/pt-br/marketplace/produtos ("planilha" OR "excel")', "Brasil", "Brasil 🇧🇷", "Hotmart Planilhas"),
         ('site:notion.so/templates "finance" OR "dashboard"', "Europa", "Europa (Reino Unido) 🇬🇧", "Notion Marketplace")
     ],
     "saas": [
@@ -177,6 +206,7 @@ NICHE_QUERIES = {
 }
 
 def structure_and_score_with_gemini(raw_title, raw_snippet, url, platform_name):
+    fallback_price = detect_price_fallback(f"{raw_title} {raw_snippet}")
     if not GEMINI_API_KEY:
         has_proof = any(k in raw_snippet.lower() for k in ["4.8", "4.9", "5.0", "avaliações", "alunos", "mais vendido", "garantia"])
         score = 88 if has_proof else 75
@@ -184,6 +214,7 @@ def structure_and_score_with_gemini(raw_title, raw_snippet, url, platform_name):
             "title": raw_title[:85],
             "format_type": "Cursos & IA",
             "offer_tag": "acesso_imediato",
+            "price_label": fallback_price,
             "summary": raw_snippet or f"Produto digital disponível via {platform_name} com acesso online imediato.",
             "features": [
                 "Acesso 100% digital e imediato após confirmação",
@@ -198,7 +229,7 @@ def structure_and_score_with_gemini(raw_title, raw_snippet, url, platform_name):
 
     prompt = f"""
     Você é um analista de mercado e curador de produtos digitais para o portal Faro Global.
-    Analise este produto encontrado na web, avalie os sinais de vendas/demanda e monte uma ficha técnica comercial limpa em Português do Brasil.
+    Analise este produto encontrado na web, extraia o preço se estiver visível, avalie os sinais de demanda e monte uma ficha técnica limpa em Português do Brasil.
 
     Título bruto: {raw_title}
     Trecho/Snippet da página: {raw_snippet}
@@ -206,7 +237,7 @@ def structure_and_score_with_gemini(raw_title, raw_snippet, url, platform_name):
     Plataforma: {platform_name}
 
     Critérios para o campo "demand_score" (inteiro de 0 a 100):
-    - Dê 80 a 99 se for um curso, planilha, e-book ou ferramenta digital específica e vendável (especialmente em nichos como finanças, planilhas, IA, negócios, produtividade ou saúde).
+    - Dê 80 a 99 se for um curso, planilha, e-book ou ferramenta digital específica e vendável.
     - Dê 40 a 60 apenas se for uma página de erro 404, login genérico ou termo de uso sem produto.
 
     Responda APENAS com um JSON válido neste formato exato:
@@ -214,6 +245,7 @@ def structure_and_score_with_gemini(raw_title, raw_snippet, url, platform_name):
       "title": "Nome comercial claro e atrativo do produto (sem lixo de URL ou nome da plataforma)",
       "format_type": "Escolha EXATAMENTE um entre: Cursos & IA | Templates & Planilhas | Ferramentas & Micro-SaaS | E-books & Guias Práticos",
       "offer_tag": "Escolha EXATAMENTE um entre: ticket_baixo | acesso_imediato | recorrencia",
+      "price_label": "Extraia o preço encontrado no texto (ex: R$ 47,00 ou 12x de R$ 19,90 ou Teste Grátis). Se não houver número de preço no texto, escreva exatamente: Consultar Oferta",
       "summary": "Resumo objetivo de 2 a 3 linhas explicando o que é o produto e qual problema resolve.",
       "features": [
         "Entregável ou benefício prático 1",
@@ -245,6 +277,7 @@ def structure_and_score_with_gemini(raw_title, raw_snippet, url, platform_name):
         "title": raw_title[:85],
         "format_type": "Cursos & IA",
         "offer_tag": "acesso_imediato",
+        "price_label": fallback_price,
         "summary": raw_snippet or f"Produto digital disponível via {platform_name}.",
         "features": [
             "Acesso 100% digital e imediato",
@@ -297,12 +330,16 @@ def run_catalog_scanner(nicho="geral"):
                 if fmt not in DEFAULT_IMAGES:
                     fmt = "Cursos & IA"
 
+                fallback_img = DEFAULT_IMAGES.get(fmt)
+                product_img = item.get("imageUrl") or extract_og_image(link, fallback_img)
+                price_label = structured.get("price_label", "Consultar Oferta")
+
                 c.execute('''
                     INSERT OR IGNORE INTO products (
                         source_url, title, continent, region, format_type, offer_tag, summary,
                         features_json, target_audience, platform_name, guarantee, social_proof,
-                        image_url, is_featured, status, affiliate_url, created_at, demand_score
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        image_url, is_featured, status, affiliate_url, created_at, demand_score, price_label
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ''', (
                     link,
                     structured.get("title", raw_title),
@@ -316,12 +353,13 @@ def run_catalog_scanner(nicho="geral"):
                     f"{platform_name} (Score {score}/100)",
                     structured.get("guarantee", "7 dias de garantia"),
                     f"★ Top Demanda ({score}/100) • {platform_name}",
-                    DEFAULT_IMAGES.get(fmt),
+                    product_img,
                     0,
                     "draft",
                     link,
                     datetime.now().strftime("%d/%m/%Y %H:%M"),
-                    score
+                    score,
+                    price_label
                 ))
                 conn.commit()
         except Exception:
@@ -405,15 +443,23 @@ def admin_scan():
 def admin_approve(item_id):
     title = request.form.get("title", "").strip()
     affiliate_url = request.form.get("affiliate_url", "").strip()
+    image_url = request.form.get("image_url", "").strip()
+    price_label = request.form.get("price_label", "").strip() or "Consultar Oferta"
     conn = sqlite3.connect(DB_PATH)
     c = conn.cursor()
-    c.execute(
-        "UPDATE products SET title = ?, affiliate_url = ?, status = 'published' WHERE id = ?",
-        (title, affiliate_url, item_id)
-    )
+    if image_url:
+        c.execute(
+            "UPDATE products SET title = ?, affiliate_url = ?, image_url = ?, price_label = ?, status = 'published' WHERE id = ?",
+            (title, affiliate_url, image_url, price_label, item_id)
+        )
+    else:
+        c.execute(
+            "UPDATE products SET title = ?, affiliate_url = ?, price_label = ?, status = 'published' WHERE id = ?",
+            (title, affiliate_url, price_label, item_id)
+        )
     conn.commit()
     conn.close()
-    return redirect(url_for("admin_panel", msg="Produto aprovado e publicado na vitrine com página exclusiva!"))
+    return redirect(url_for("admin_panel", msg="Produto aprovado e publicado na vitrine com valor, foto e página exclusiva!"))
 
 @app.route("/admin/add", methods=["POST"])
 @login_required
@@ -424,6 +470,7 @@ def admin_add():
     region = request.form.get("region", "Brasil 🇧🇷")
     format_type = request.form.get("format_type", "Cursos & IA")
     offer_tag = request.form.get("offer_tag", "ticket_baixo")
+    price_label = request.form.get("price_label", "").strip() or "Consultar Oferta"
     guarantee = request.form.get("guarantee", "7 dias de garantia").strip()
     social_proof = request.form.get("social_proof", "★ 4.9 • 100% Digital • Entrega Imediata").strip()
     image_url = request.form.get("image_url", "").strip() or DEFAULT_IMAGES.get(format_type)
@@ -444,14 +491,14 @@ def admin_add():
             INSERT INTO products (
                 source_url, title, continent, region, format_type, offer_tag, summary,
                 features_json, target_audience, platform_name, guarantee, social_proof,
-                image_url, is_featured, status, affiliate_url, created_at, demand_score
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                image_url, is_featured, status, affiliate_url, created_at, demand_score, price_label
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ''', (
             f"{source_url}#{int(datetime.now().timestamp())}",
             title, continent, region, format_type, offer_tag, summary,
             json.dumps(features_list, ensure_ascii=False),
             target_audience, "Curadoria Oficial", guarantee, social_proof,
-            image_url, is_featured, "published", source_url, datetime.now().strftime("%d/%m/%Y %H:%M"), 95
+            image_url, is_featured, "published", source_url, datetime.now().strftime("%d/%m/%Y %H:%M"), 95, price_label
         ))
         conn.commit()
     except sqlite3.IntegrityError:
@@ -465,13 +512,21 @@ def admin_add():
 def admin_update(item_id):
     conn = sqlite3.connect(DB_PATH)
     c = conn.cursor()
-    c.execute(
-        "UPDATE products SET guarantee = ?, affiliate_url = ? WHERE id = ?",
-        (request.form.get("guarantee", "").strip(), request.form.get("affiliate_url", "").strip(), item_id)
-    )
+    image_url = request.form.get("image_url", "").strip()
+    price_label = request.form.get("price_label", "").strip() or "Consultar Oferta"
+    if image_url:
+        c.execute(
+            "UPDATE products SET price_label = ?, guarantee = ?, affiliate_url = ?, image_url = ? WHERE id = ?",
+            (price_label, request.form.get("guarantee", "").strip(), request.form.get("affiliate_url", "").strip(), image_url, item_id)
+        )
+    else:
+        c.execute(
+            "UPDATE products SET price_label = ?, guarantee = ?, affiliate_url = ? WHERE id = ?",
+            (price_label, request.form.get("guarantee", "").strip(), request.form.get("affiliate_url", "").strip(), item_id)
+        )
     conn.commit()
     conn.close()
-    return redirect(url_for("admin_panel", msg="Condição e link de afiliado atualizados!"))
+    return redirect(url_for("admin_panel", msg="Valor, foto e link do produto atualizados!"))
 
 @app.route("/admin/toggle_featured/<int:item_id>", methods=["POST"])
 @login_required
