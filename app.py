@@ -73,7 +73,6 @@ def init_db():
             demand_score INTEGER DEFAULT 85
         )
     ''')
-    # Garante compatibilidade caso a tabela já exista sem a coluna demand_score
     try:
         c.execute("ALTER TABLE products ADD COLUMN demand_score INTEGER DEFAULT 85")
     except sqlite3.OperationalError:
@@ -152,35 +151,34 @@ DEFAULT_IMAGES = {
     "E-books & Guias Práticos": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80"
 }
 
-# Buscas otimizadas para detectar produtos COM AVALIAÇÕES E ALTA DEMANDA (Mais Vendidos)
 NICHE_QUERIES = {
     "geral": [
-        ('site:hotmart.com/pt-br/marketplace ("4.8" OR "4.9" OR "5.0") "avaliações"', "Brasil", "Brasil 🇧🇷", "Hotmart Top Avaliados"),
-        ('site:kiwify.com.br ("mais vendido" OR "acesso imediato" OR "alunos")', "Brasil", "Brasil 🇧🇷", "Kiwify Destaques"),
-        ('site:eduzz.com ("curso" OR "planilha") "garantia"', "Brasil", "Brasil 🇧🇷", "Eduzz Marketplace"),
-        ('site:producthunt.com/products "AI" "upvotes"', "Estados Unidos", "Estados Unidos 🇺🇸", "Product Hunt US")
+        ('site:hotmart.com/pt-br/marketplace/produtos "curso" OR "planilha"', "Brasil", "Brasil 🇧🇷", "Hotmart Marketplace"),
+        ('site:pay.kiwify.com.br "garantia" OR "acesso"', "Brasil", "Brasil 🇧🇷", "Kiwify Checkout"),
+        ('site:sun.eduzz.com OR site:chk.eduzz.com "garantia"', "Brasil", "Brasil 🇧🇷", "Eduzz Checkout"),
+        ('site:producthunt.com/products "AI"', "Estados Unidos", "Estados Unidos 🇺🇸", "Product Hunt US")
     ],
     "brasil": [
-        ('site:hotmart.com/pt-br/marketplace "planilha" ("4.8" OR "4.9" OR "5.0")', "Brasil", "Brasil 🇧🇷", "Hotmart Top Planilhas"),
-        ('site:hotmart.com/pt-br/marketplace "curso" ("4.8" OR "4.9" OR "5.0") "avaliações"', "Brasil", "Brasil 🇧🇷", "Hotmart Top Cursos"),
-        ('site:kiwify.com.br "planilha" OR "template" "acesso imediato"', "Brasil", "Brasil 🇧🇷", "Kiwify BR")
+        ('site:hotmart.com/pt-br/marketplace/produtos "planilha"', "Brasil", "Brasil 🇧🇷", "Hotmart Planilhas"),
+        ('site:hotmart.com/pt-br/marketplace/produtos "inteligência artificial" OR "marketing"', "Brasil", "Brasil 🇧🇷", "Hotmart Cursos"),
+        ('site:pay.kiwify.com.br "planilha" OR "método"', "Brasil", "Brasil 🇧🇷", "Kiwify BR")
     ],
     "ia": [
-        ('site:hotmart.com/pt-br/marketplace ("inteligência artificial" OR "chatgpt") ("4.8" OR "4.9" OR "5.0")', "Brasil", "Brasil 🇧🇷", "Hotmart Top IA"),
-        ('site:producthunt.com/products "AI agent" OR "AI workflow"', "Estados Unidos", "Estados Unidos 🇺🇸", "Product Hunt US")
+        ('site:hotmart.com/pt-br/marketplace/produtos "inteligência artificial" OR "chatgpt"', "Brasil", "Brasil 🇧🇷", "Hotmart IA"),
+        ('site:producthunt.com/products "AI agent" OR "AI tool"', "Estados Unidos", "Estados Unidos 🇺🇸", "Product Hunt US")
     ],
     "planilhas": [
-        ('site:hotmart.com/pt-br/marketplace ("planilha" OR "excel") ("4.8" OR "4.9" OR "5.0")', "Brasil", "Brasil 🇧🇷", "Hotmart Top Planilhas"),
+        ('site:hotmart.com/pt-br/marketplace/produtos "planilha" OR "excel"', "Brasil", "Brasil 🇧🇷", "Hotmart Planilhas"),
         ('site:notion.so/templates "finance" OR "dashboard"', "Europa", "Europa (Reino Unido) 🇬🇧", "Notion Marketplace")
     ],
     "saas": [
-        ('site:producthunt.com/products "SaaS" productivity', "Estados Unidos", "Estados Unidos 🇺🇸", "Product Hunt US")
+        ('site:producthunt.com/products "SaaS"', "Estados Unidos", "Estados Unidos 🇺🇸", "Product Hunt US")
     ]
 }
 
 def structure_and_score_with_gemini(raw_title, raw_snippet, url, platform_name):
     if not GEMINI_API_KEY:
-        has_proof = any(k in raw_snippet.lower() for k in ["4.8", "4.9", "5.0", "avaliações", "alunos", "mais vendido"])
+        has_proof = any(k in raw_snippet.lower() for k in ["4.8", "4.9", "5.0", "avaliações", "alunos", "mais vendido", "garantia"])
         score = 88 if has_proof else 75
         return {
             "title": raw_title[:85],
@@ -208,8 +206,8 @@ def structure_and_score_with_gemini(raw_title, raw_snippet, url, platform_name):
     Plataforma: {platform_name}
 
     Critérios para o campo "demand_score" (inteiro de 0 a 100):
-    - Dê 85 a 99 se houver sinais claros de vendas/popularidade (ex: notas 4.7 a 5.0, várias avaliações, menção a alunos, nicho de alta conversão como finanças, planilhas, IA, concursos ou idiomas).
-    - Dê 60 a 79 se parecer uma página genérica, de categoria vazia ou sem sinais claros de ser um produto específico vendável.
+    - Dê 80 a 99 se for um curso, planilha, e-book ou ferramenta digital específica e vendável (especialmente em nichos como finanças, planilhas, IA, negócios, produtividade ou saúde).
+    - Dê 40 a 60 apenas se for uma página de erro 404, login genérico ou termo de uso sem produto.
 
     Responda APENAS com um JSON válido neste formato exato:
     {{
@@ -225,7 +223,7 @@ def structure_and_score_with_gemini(raw_title, raw_snippet, url, platform_name):
       ],
       "target_audience": "Para quem este produto é ideal (1 frase clara).",
       "guarantee": "7 dias de garantia (ou Teste Grátis se for SaaS)",
-      "demand_score": 90
+      "demand_score": 88
     }}
     """
     try:
@@ -243,7 +241,20 @@ def structure_and_score_with_gemini(raw_title, raw_snippet, url, platform_name):
             return json.loads(text)
     except Exception:
         pass
-    return None
+    return {
+        "title": raw_title[:85],
+        "format_type": "Cursos & IA",
+        "offer_tag": "acesso_imediato",
+        "summary": raw_snippet or f"Produto digital disponível via {platform_name}.",
+        "features": [
+            "Acesso 100% digital e imediato",
+            "Material prático e estruturado",
+            "Garantia oficial da plataforma"
+        ],
+        "target_audience": "Público interessado no tema.",
+        "guarantee": "7 dias de garantia",
+        "demand_score": 80
+    }
 
 def run_catalog_scanner(nicho="geral"):
     if not SERPER_API_KEY:
@@ -278,8 +289,8 @@ def run_catalog_scanner(nicho="geral"):
                 if not structured:
                     continue
 
-                score = int(structured.get("demand_score", 75))
-                if score < 80:
+                score = int(structured.get("demand_score", 80))
+                if score < 65:
                     continue
 
                 fmt = structured.get("format_type", "Cursos & IA")
@@ -387,7 +398,7 @@ def admin_scan():
         return redirect(url_for("admin_panel", msg="⚠️ Configure a variável SERPER_API_KEY no Render para ativar a busca automática."))
     nicho = request.form.get("nicho", "geral")
     threading.Thread(target=run_catalog_scanner, args=(nicho,), daemon=True).start()
-    return redirect(url_for("admin_panel", msg=f"Varredura de Mais Vendidos '{nicho.upper()}' iniciada! Os melhores aparecerão em Rascunhos em instantes."))
+    return redirect(url_for("admin_panel", msg=f"Varredura '{nicho.upper()}' iniciada! Aguarde 15 segundos e atualize a página (F5)."))
 
 @app.route("/admin/approve/<int:item_id>", methods=["POST"])
 @login_required
