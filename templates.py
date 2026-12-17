@@ -28,7 +28,7 @@ PUBLIC_HTML = """
     <section class="bg-gradient-to-b from-slate-950 to-slate-900 text-white py-14 px-4">
         <div class="max-w-4xl mx-auto text-center">
             <span class="inline-block px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-xs font-semibold uppercase tracking-wider mb-4">
-                Radar de Alta Demanda • Curadoria Verificada
+                Radar de Alta Demanda
             </span>
             <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4">
                 Os Produtos Digitais e Ferramentas Mais Validados em um Só Lugar
